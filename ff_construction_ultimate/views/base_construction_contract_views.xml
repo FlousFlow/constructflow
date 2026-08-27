@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== CONSTRUCTION CONTRACT ==================== -->
+
+    <record id="view_construction_contract_list" model="ir.ui.view">
+        <field name="name">construction.contract.list</field>
+        <field name="model">construction.contract</field>
+        <field name="arch" type="xml">
+            <list string="Contracts" decoration-success="state == 'active'"
+                  decoration-danger="state in ('terminated','cancelled')">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="partner_id"/>
+                <field name="contract_type"/>
+                <field name="contract_value" sum="Total"/>
+                <field name="revised_contract_value" sum="Revised"/>
+                <field name="retention_percent"/>
+                <field name="advance_percent"/>
+                <field name="date_signing"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_construction_contract_form" model="ir.ui.view">
+        <field name="name">construction.contract.form</field>
+        <field name="model">construction.contract</field>
+        <field name="arch" type="xml">
+            <form string="Contract">
+                <header>
+                    <button name="action_confirm" string="Confirm" type="object"
+                            invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_activate" string="Activate" type="object"
+                            invisible="state != 'confirmed'" class="btn-success"/>
+                    <button name="action_complete" string="Complete" type="object"
+                            invisible="state != 'active'"/>
+                    <button name="action_terminate" string="Terminate" type="object"
+                            invisible="state not in ('confirmed','active')" class="btn-danger"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state in ('completed','cancelled')"/>
+                    <button name="action_reset_to_draft" string="Reset to Draft"
+                            type="object" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="contract_type"/>
+                            <field name="project_id"/>
+                            <field name="partner_id"/>
+                            <field name="date_signing"/>
+                        </group>
+                        <group>
+                            <field name="contract_value" widget="monetary"/>
+                            <field name="revised_contract_value" widget="monetary"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Financial Terms">
+                            <group>
+                                <group>
+                                    <field name="retention_percent"/>
+                                    <field name="retention_limit" widget="monetary"/>
+                                </group>
+                                <group>
+                                    <field name="advance_percent"/>
+                                    <field name="advance_amount" widget="monetary"/>
+                                </group>
+                            </group>
+                            <group string="Payment Terms">
+                                <group>
+                                    <field name="payment_terms"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Dates">
+                            <group>
+                                <field name="date_start"/>
+                                <field name="date_end"/>
+                                <field name="warranty_period_months"/>
+                            </group>
+                        </page>
+                        <page string="Document">
+                            <group>
+                                <field name="contract_file" widget="binary"
+                                       filename="contract_filename"/>
+                                <field name="contract_filename" invisible="1"/>
+                            </group>
+                        </page>
+                        <page string="Variation Orders">
+                            <field name="variation_order_ids">
+                                <list string="VOs" editable="bottom">
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="vo_type"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Certificates">
+                            <field name="certificate_ids">
+                                <list string="Certificates">
+                                    <field name="name"/>
+                                    <field name="date"/>
+                                    <field name="current_certified"/>
+                                    <field name="net_amount"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <field name="notes" placeholder="Contract notes..."/>
+                </sheet>
+                                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_construction_contract_search" model="ir.ui.view">
+        <field name="name">construction.contract.search</field>
+        <field name="model">construction.contract</field>
+        <field name="arch" type="xml">
+            <search string="Contracts">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="partner_id"/>
+                <filter name="active" string="Active" domain="[('state','=','active')]"/>
+                <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+                <separator/>
+                <filter name="by_project" string="Project" context="{'group_by':'project_id'}"/>
+                <filter name="by_type" string="Type" context="{'group_by':'contract_type'}"/>
+                <filter name="by_state" string="State" context="{'group_by':'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_construction_contract" model="ir.actions.act_window">
+        <field name="name">Contracts</field>
+        <field name="res_model">construction.contract</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- ==================== CONTRACT VARIATION ORDER (CLIENT) ==================== -->
+
+    <record id="view_construction_cvo_list" model="ir.ui.view">
+        <field name="name">construction.contract.variation.order.list</field>
+        <field name="model">construction.contract.variation.order</field>
+        <field name="arch" type="xml">
+            <list string="Variation Orders" decoration-success="state == 'applied'"
+                  decoration-danger="state in ('rejected','cancelled')">
+                <field name="name"/>
+                <field name="contract_id"/>
+                <field name="project_id"/>
+                <field name="date"/>
+                <field name="vo_type"/>
+                <field name="amount" sum="Total"/>
+                <field name="new_contract_value" sum="New Value"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_construction_cvo_form" model="ir.ui.view">
+        <field name="name">construction.contract.variation.order.form</field>
+        <field name="model">construction.contract.variation.order</field>
+        <field name="arch" type="xml">
+            <form string="Variation Order">
+                <header>
+                    <button name="action_submit" string="Submit" type="object"
+                            invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_approve" string="Approve" type="object"
+                            invisible="state != 'submitted'" class="btn-success"/>
+                    <button name="action_apply" string="Apply" type="object"
+                            invisible="state != 'approved'" class="btn-primary"/>
+                    <button name="action_reject" string="Reject" type="object"
+                            invisible="state != 'submitted'" class="btn-danger"/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state in ('applied','cancelled')"/>
+                    <button name="action_reset_to_draft" string="Reset to Draft"
+                            invisible="state != 'rejected'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="contract_id"/>
+                            <field name="project_id"/>
+                            <field name="partner_id"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="vo_type"/>
+                            <field name="amount" widget="monetary"/>
+                            <field name="previous_contract_value" widget="monetary"/>
+                            <field name="new_contract_value" widget="monetary"/>
+                        </group>
+                    </group>
+                    <group string="Approval">
+                        <group>
+                            <field name="approved_by"/>
+                            <field name="approved_date"/>
+                        </group>
+                    </group>
+                    <field name="reason" placeholder="Reason for this variation..."/>
+                    <field name="notes" placeholder="Additional notes..."/>
+                </sheet>
+                                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_construction_cvo_search" model="ir.ui.view">
+        <field name="name">construction.contract.variation.order.search</field>
+        <field name="model">construction.contract.variation.order</field>
+        <field name="arch" type="xml">
+            <search string="Variation Orders">
+                <field name="name"/>
+                <field name="contract_id"/>
+                <field name="project_id"/>
+                <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="applied" string="Applied" domain="[('state','=','applied')]"/>
+                <separator/>
+                <filter name="by_project" string="Project" context="{'group_by':'project_id'}"/>
+                <filter name="by_type" string="Type" context="{'group_by':'vo_type'}"/>
+                <filter name="by_state" string="State" context="{'group_by':'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_construction_cvo" model="ir.actions.act_window">
+        <field name="name">Variation Orders</field>
+        <field name="res_model">construction.contract.variation.order</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

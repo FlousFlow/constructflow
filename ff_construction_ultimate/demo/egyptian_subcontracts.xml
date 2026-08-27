@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ -->
+    <!-- DEMO: Subcontracts & Certificates for Egyptian Residential    -->
+    <!-- عقود المقاولين وشهاداتهم                                        -->
+    <!-- Load order: 5th (depends on ff_construction_site_custody)     -->
+    <!-- ============================================================ -->
+
+    <!-- SUB-001: Earthworks Subcontract - Active -->
+    <record id="demo_subcontract_1" model="construction.subcontract">
+        <field name="name">عقد مقاولة رقم SUB-2026-001</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="subcontractor_id" ref="ff_construction_base.demo_partner_sub_piling"/>
+        <field name="contract_date">2026-02-01</field>
+        <field name="start_date">2026-02-10</field>
+        <field name="end_date">2026-03-15</field>
+        <field name="state">active</field>
+        <field name="advance_payment_amount" eval="80000.00"/>
+        <field name="advance_payment_rate" eval="10.0"/>
+        <field name="retention_rate" eval="5.0"/>
+        <field name="retention_cap_amount" eval="40000.00"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="demo_sub_line_1_1" model="construction.subcontract.line">
+        <field name="subcontract_id" ref="demo_subcontract_1"/>
+        <field name="sequence" eval="10"/>
+        <field name="boq_line_id" ref="ff_construction_boq_guard.demo_boq_001"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_earthworks"/>
+        <field name="description">حفر أساسات حتى منسوب التأسيس</field>
+        <field name="uom_id" ref="uom.product_uom_cubic_meter"/>
+        <field name="quantity" eval="3200.00"/>
+        <field name="unit_price" eval="95.00"/>
+    </record>
+
+    <record id="demo_sub_line_1_2" model="construction.subcontract.line">
+        <field name="subcontract_id" ref="demo_subcontract_1"/>
+        <field name="sequence" eval="20"/>
+        <field name="boq_line_id" ref="ff_construction_boq_guard.demo_boq_002"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_earthworks"/>
+        <field name="description">الردم حول الأساسات</field>
+        <field name="uom_id" ref="uom.product_uom_cubic_meter"/>
+        <field name="quantity" eval="1200.00"/>
+        <field name="unit_price" eval="65.00"/>
+    </record>
+
+    <!-- SUB-002: Electrical Subcontract - Approved -->
+    <record id="demo_subcontract_2" model="construction.subcontract">
+        <field name="name">عقد مقاولة رقم SUB-2026-002</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="subcontractor_id" ref="ff_construction_base.demo_partner_sub_electrical"/>
+        <field name="contract_date">2026-05-01</field>
+        <field name="start_date">2026-05-15</field>
+        <field name="end_date">2026-08-15</field>
+        <field name="state">approved</field>
+        <field name="advance_payment_rate" eval="15.0"/>
+        <field name="retention_rate" eval="5.0"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="demo_sub_line_2_1" model="construction.subcontract.line">
+        <field name="subcontract_id" ref="demo_subcontract_2"/>
+        <field name="sequence" eval="10"/>
+        <field name="boq_line_id" ref="ff_construction_boq_guard.demo_boq_018"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_electrical"/>
+        <field name="description">كابلات تغذية رئيسية ٤×١٦ مم²</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+        <field name="quantity" eval="850.00"/>
+        <field name="unit_price" eval="230.00"/>
+    </record>
+
+    <record id="demo_sub_line_2_2" model="construction.subcontract.line">
+        <field name="subcontract_id" ref="demo_subcontract_2"/>
+        <field name="sequence" eval="20"/>
+        <field name="boq_line_id" ref="ff_construction_boq_guard.demo_boq_019"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_electrical"/>
+        <field name="description">لوحة توزيع رئيسية ٢٤ خط</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="quantity" eval="6.00"/>
+        <field name="unit_price" eval="7200.00"/>
+    </record>
+
+    <!-- CERT-001: Earthworks Certificate #1 - Approved -->
+    <record id="demo_egyptian_cert_1" model="construction.subcontract.certificate">
+        <field name="name">شهادة رقم CERT-2026-001</field>
+        <field name="subcontract_id" ref="demo_subcontract_1"/>
+        <field name="date">2026-03-01</field>
+        <field name="period_from">2026-02-10</field>
+        <field name="period_to">2026-02-28</field>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_egyptian_cert_1_line_1" model="construction.subcontract.certificate.line">
+        <field name="certificate_id" ref="demo_egyptian_cert_1"/>
+        <field name="sequence" eval="10"/>
+        <field name="subcontract_line_id" ref="demo_sub_line_1_1"/>
+        <field name="current_qty" eval="1800.00"/>
+    </record>
+
+    <record id="demo_egyptian_cert_1_line_2" model="construction.subcontract.certificate.line">
+        <field name="certificate_id" ref="demo_egyptian_cert_1"/>
+        <field name="sequence" eval="20"/>
+        <field name="subcontract_line_id" ref="demo_sub_line_1_2"/>
+        <field name="current_qty" eval="600.00"/>
+    </record>
+
+    <!-- CERT-002: Earthworks Certificate #2 - Submitted -->
+    <record id="demo_egyptian_cert_2" model="construction.subcontract.certificate">
+        <field name="name">شهادة رقم CERT-2026-002</field>
+        <field name="subcontract_id" ref="demo_subcontract_1"/>
+        <field name="date">2026-03-20</field>
+        <field name="period_from">2026-03-01</field>
+        <field name="period_to">2026-03-15</field>
+        <field name="state">submitted</field>
+    </record>
+
+    <record id="demo_egyptian_cert_2_line_1" model="construction.subcontract.certificate.line">
+        <field name="certificate_id" ref="demo_egyptian_cert_2"/>
+        <field name="sequence" eval="10"/>
+        <field name="subcontract_line_id" ref="demo_sub_line_1_1"/>
+        <field name="current_qty" eval="1400.00"/>
+    </record>
+
+</odoo>

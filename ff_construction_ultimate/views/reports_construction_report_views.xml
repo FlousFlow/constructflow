@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== Project Cost Summary Report ==================== -->
+    <record id="view_project_cost_summary_tree" model="ir.ui.view">
+        <field name="name">project.cost.summary.tree</field>
+        <field name="model">project.project</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="overrun_alert == True"
+                  decoration-success="expected_final_margin &gt; 0"
+                  string="Project Cost Summary">
+                <field name="name"/>
+                <field name="construction_state"/>
+                <field name="total_subcontract_amount" widget="monetary"/>
+                <field name="total_subcontract_certified" widget="monetary"/>
+                <field name="total_subcontract_billed" widget="monetary"/>
+                <field name="total_subcontract_paid" widget="monetary"/>
+                <field name="forecast_final_cost" widget="monetary"/>
+                <field name="expected_final_margin" widget="monetary"/>
+                <field name="expected_final_margin_percent" widget="percentage"/>
+                <field name="total_invoiced_amount" widget="monetary"/>
+                <field name="total_collected_amount" widget="monetary"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ==================== Overrun Alert Report ==================== -->
+    <record id="view_project_overrun_tree" model="ir.ui.view">
+        <field name="name">project.overrun.tree</field>
+        <field name="model">project.project</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="overrun_alert == True" string="Overrun Alerts">
+                <field name="name"/>
+                <field name="total_subcontract_certified" widget="monetary"/>
+                <field name="total_subcontract_billed" widget="monetary"/>
+                <field name="total_subcontract_paid" widget="monetary"/>
+                <field name="forecast_final_cost" widget="monetary"/>
+                <field name="expected_final_margin" widget="monetary"/>
+                <field name="overrun_alert" invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ==================== BOQ Overrun Lines ==================== -->
+    <record id="view_boq_overrun_tree" model="ir.ui.view">
+        <field name="name">boq.overrun.tree</field>
+        <field name="model">construction.boq.line</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="remaining_budget &lt; 0" string="BOQ Overrun Lines">
+                <field name="item_code"/>
+                <field name="name"/>
+                <field name="total_estimated_cost" widget="monetary"/>
+                <field name="actual_total_cost" widget="monetary"/>
+                <field name="committed_total_cost" widget="monetary"/>
+                <field name="remaining_budget" widget="monetary"/>
+                <field name="cost_variance_percent" widget="percentage"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ==================== Material Issue Report (Consumed Materials) ==================== -->
+    <record id="view_material_issue_report_tree" model="ir.ui.view">
+        <field name="name">material.issue.report.tree</field>
+        <field name="model">construction.material.issue.line</field>
+        <field name="arch" type="xml">
+            <list string="Materials Issued to Site">
+                <field name="issue_id"/>
+                <field name="project_id"/>
+                <field name="product_id"/>
+                <field name="quantity"/>
+                <field name="unit_cost" widget="monetary"/>
+                <field name="subtotal" widget="monetary" sum="Total Cost"/>
+                <field name="boq_line_id"/>
+                <field name="cost_code_id"/>
+                <field name="issue_date"/>
+                <field name="issue_state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ==================== Custody Report ==================== -->
+    <record id="view_custody_report_tree" model="ir.ui.view">
+        <field name="name">custody.report.tree</field>
+        <field name="model">construction.site.custody</field>
+        <field name="arch" type="xml">
+            <list string="Site Custody Report" decoration-danger="state == 'overdue'">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="partner_id"/>
+                <field name="requested_amount" widget="monetary"/>
+                <field name="paid_amount" widget="monetary"/>
+                <field name="settled_amount" widget="monetary"/>
+                <field name="remaining_amount" widget="monetary"/>
+                <field name="date_due"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ==================== Subcontract Certificate Report ==================== -->
+    <record id="view_certificate_report_tree" model="ir.ui.view">
+        <field name="name">certificate.report.tree</field>
+        <field name="model">construction.subcontract.certificate</field>
+        <field name="arch" type="xml">
+            <list string="Subcontractor Certificate Report">
+                <field name="name"/>
+                <field name="subcontract_id"/>
+                <field name="subcontractor_id"/>
+                <field name="date"/>
+                <field name="gross_amount" widget="monetary"/>
+                <field name="retention_amount" widget="monetary"/>
+                <field name="advance_deduction_amount" widget="monetary"/>
+                <field name="net_amount" widget="monetary"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ==================== Cost Code Analysis ==================== -->
+    <record id="view_cost_code_analysis_tree" model="ir.ui.view">
+        <field name="name">cost.code.analysis.tree</field>
+        <field name="model">construction.boq.line</field>
+        <field name="arch" type="xml">
+            <list string="Cost Code Analysis">
+                <field name="cost_code_id"/>
+                <field name="name"/>
+                <field name="total_estimated_cost" widget="monetary"/>
+                <field name="actual_total_cost" widget="monetary"/>
+                <field name="committed_total_cost" widget="monetary"/>
+                <field name="remaining_budget" widget="monetary"/>
+            </list>
+        </field>
+    </record>
+
+</odoo>

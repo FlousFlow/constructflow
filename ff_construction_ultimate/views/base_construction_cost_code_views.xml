@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_construction_cost_code_tree" model="ir.ui.view">
+        <field name="name">construction.cost.code.tree</field>
+        <field name="model">construction.cost.code</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="cost_type"/>
+                <field name="company_id" optional="hide"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_construction_cost_code_form" model="ir.ui.view">
+        <field name="name">construction.cost.code.form</field>
+        <field name="model">construction.cost.code</field>
+        <field name="arch" type="xml">
+            <form string="Cost Code">
+                <sheet>
+                    <group col="4">
+                        <field name="code" required="True"/>
+                        <field name="name" required="True"/>
+                        <field name="cost_type" required="True"/>
+                        <field name="company_id" required="True"
+                               options="{'no_create': True}"/>
+                    </group>
+                    <group string="Hierarchy" col="4">
+                        <field name="parent_id"
+                               domain="[('company_id', '=', company_id)]"/>
+                    </group>
+                    <group string="Defaults" col="4">
+                        <field name="default_account_id"
+                               domain="[('company_ids', 'in', company_id)]"/>
+                    </group>
+                    <group string="Notes" col="4">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_construction_cost_code_search" model="ir.ui.view">
+        <field name="name">construction.cost.code.search</field>
+        <field name="model">construction.cost.code</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="filter_active" string="Active"
+                        domain="[('active', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_construction_cost_code" model="ir.actions.act_window">
+        <field name="name">Cost Codes</field>
+        <field name="res_model">construction.cost.code</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

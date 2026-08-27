@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Sequences for new Construction models -->
+    <record id="seq_construction_certificate" model="ir.sequence">
+        <field name="name">Client Certificate</field>
+        <field name="code">construction.certificate</field>
+        <field name="prefix">CERT/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_construction_advance" model="ir.sequence">
+        <field name="name">Client Advance</field>
+        <field name="code">construction.advance</field>
+        <field name="prefix">ADV/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_construction_retention" model="ir.sequence">
+        <field name="name">Retention</field>
+        <field name="code">construction.retention</field>
+        <field name="prefix">RET/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_construction_labor" model="ir.sequence">
+        <field name="name">Labor Log</field>
+        <field name="code">construction.labor</field>
+        <field name="prefix">LAB/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_construction_equipment" model="ir.sequence">
+        <field name="name">Equipment Log</field>
+        <field name="code">construction.equipment</field>
+        <field name="prefix">EQP/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_construction_material_issue" model="ir.sequence">
+        <field name="name">Material Issue</field>
+        <field name="code">construction.material.issue</field>
+        <field name="prefix">ISS/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_construction_flow_auditor" model="ir.sequence">
+        <field name="name">Flow Audit</field>
+        <field name="code">construction.flow.auditor</field>
+        <field name="prefix">AUDIT/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_construction_contract" model="ir.sequence">
+        <field name="name">Construction Contract</field>
+        <field name="code">construction.contract</field>
+        <field name="prefix">CTR/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_construction_contract_vo" model="ir.sequence">
+        <field name="name">Contract Variation Order</field>
+        <field name="code">construction.contract.variation.order</field>
+        <field name="prefix">VO/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_construction_guarantee_check" model="ir.sequence">
+        <field name="name">Guarantee Check</field>
+        <field name="code">construction.guarantee.check</field>
+        <field name="prefix">GC/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_construction_material_request" model="ir.sequence">
+        <field name="name">Material Request</field>
+        <field name="code">construction.material.request</field>
+        <field name="prefix">MR/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_construction_site_custody" model="ir.sequence">
+        <field name="name">Site Custody</field>
+        <field name="code">construction.site.custody</field>
+        <field name="prefix">CST/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_construction_subcontract" model="ir.sequence">
+        <field name="name">Subcontract</field>
+        <field name="code">construction.subcontract</field>
+        <field name="prefix">SUB/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_construction_subcontract_certificate" model="ir.sequence">
+        <field name="name">Subcontract Certificate</field>
+        <field name="code">construction.subcontract.certificate</field>
+        <field name="prefix">SCE/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_construction_variation_order" model="ir.sequence">
+        <field name="name">Subcontract Variation Order</field>
+        <field name="code">construction.variation.order</field>
+        <field name="prefix">SVO/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+</odoo>

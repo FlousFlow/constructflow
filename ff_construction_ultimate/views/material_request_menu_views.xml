@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_constructflow_material_request"
+              name="Material Requests"
+              parent="ff_construction_ultimate.menu_constructflow_operations"
+              sequence="20"
+              action="action_construction_material_request"/>
+
+    <menuitem id="menu_construction_material_issue"
+              parent="menu_constructflow_operations"
+              sequence="40"
+              action="action_construction_material_issue"/>
+
+</odoo>

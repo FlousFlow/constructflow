@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Add stat-button counts to the standalone construction form -->
+    <record id="view_egypt_form_dashboard_stats" model="ir.ui.view">
+        <field name="name">project.egypt.form.dashboard.stats</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="ff_construction_ultimate.view_project_construction_egypt_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_material_requests']" position="replace">
+                <button name="action_open_material_requests" type="object"
+                        class="oe_stat_button" icon="fa-truck">
+                    <div class="o_stat_info">
+                        <field name="open_material_request_count" widget="statinfo"/>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//button[@name='action_open_custodies']" position="replace">
+                <button name="action_open_custodies" type="object"
+                        class="oe_stat_button" icon="fa-money">
+                    <div class="o_stat_info">
+                        <field name="open_custody_count" widget="statinfo"/>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//button[@name='action_open_subcontracts']" position="replace">
+                <button name="action_open_subcontracts" type="object"
+                        class="oe_stat_button" icon="fa-handshake-o">
+                    <div class="o_stat_info">
+                        <field name="active_subcontract_count" widget="statinfo"/>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Overrun alert banner -->
+    <record id="view_egypt_form_overrun_alert" model="ir.ui.view">
+        <field name="name">project.egypt.form.overrun.alert</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="ff_construction_ultimate.view_project_construction_egypt_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="after">
+                <div role="alert" class="alert alert-danger"
+                     invisible="not overrun_alert">
+                    <field name="overrun_warning_msg" nolabel="1"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Profitability forecast in Financial Data tab — simplified -->
+    <record id="view_egypt_form_forecast" model="ir.ui.view">
+        <field name="name">project.egypt.form.forecast</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="ff_construction_ultimate.view_project_construction_egypt_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='financial']//group[last()]" position="after">
+                <group string="Invoicing &amp; Collection">
+                    <label for="total_invoiced_amount" string="إجمالي فواتير العميل"/>
+                    <div><field name="total_invoiced_amount" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                    <label for="total_collected_amount" string="إجمالي المحصل من العميل"/>
+                    <div><field name="total_collected_amount" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

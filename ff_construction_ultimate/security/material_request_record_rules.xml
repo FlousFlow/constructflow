@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+    <record id="material_request_company_rule" model="ir.rule">
+        <field name="name">Material Request: multi-company</field>
+        <field name="model_id" ref="model_construction_material_request"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('ff_construction_ultimate.group_construction_user'))]"/>
+    </record>
+    <record id="material_request_line_company_rule" model="ir.rule">
+        <field name="name">Material Request Line: multi-company</field>
+        <field name="model_id" ref="model_construction_material_request_line"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('ff_construction_ultimate.group_construction_user'))]"/>
+    </record>
+    <record id="material_issue_company_rule" model="ir.rule">
+        <field name="name">Material Issue: multi-company</field>
+        <field name="model_id" ref="model_construction_material_issue"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('ff_construction_ultimate.group_construction_user'))]"/>
+    </record>
+    <record id="material_issue_line_company_rule" model="ir.rule">
+        <field name="name">Material Issue Line: multi-company</field>
+        <field name="model_id" ref="model_construction_material_issue_line"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('ff_construction_ultimate.group_construction_user'))]"/>
+    </record>
+</odoo>

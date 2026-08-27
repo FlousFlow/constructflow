@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== CONSTRUCTION FLOW AUDITOR ==================== -->
+
+    <record id="view_construction_flow_auditor_list" model="ir.ui.view">
+        <field name="name">construction.flow.auditor.list</field>
+        <field name="model">construction.flow.auditor</field>
+        <field name="arch" type="xml">
+            <list string="Flow Audits" decoration-danger="overall_risk_level == 'red'"
+                  decoration-warning="overall_risk_level == 'yellow'"
+                  decoration-success="overall_risk_level == 'green'">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="date"/>
+                <field name="auditor_id"/>
+                <field name="overall_risk_score" widget="float"/>
+                <field name="overall_risk_level" widget="badge"/>
+                <field name="budget_health" widget="badge"/>
+                <field name="schedule_health" widget="badge"/>
+                <field name="billing_health" widget="badge"/>
+                <field name="company_id" invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_construction_flow_auditor_form" model="ir.ui.view">
+        <field name="name">construction.flow.auditor.form</field>
+        <field name="model">construction.flow.auditor</field>
+        <field name="arch" type="xml">
+            <form string="Flow Audit">
+                <header>
+                    <button name="action_recompute" string="Recompute" type="object"
+                            class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="project_id"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="auditor_id"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <!-- Overall Risk Banner -->
+                    <div class="text-center mb-4">
+                        <field name="overall_risk_level" widget="badge" class="fs-3"/>
+                        <field name="overall_risk_score" widget="float"/>
+                    </div>
+
+                    <notebook>
+                        <page string="Health Checks">
+                            <group col="4" string="1. Budget">
+                                <field name="budget_health" widget="badge"/>
+                                <field name="budget_overrun_percent"/>
+                            </group>
+                            <group col="4" string="2. Schedule">
+                                <field name="schedule_health" widget="badge"/>
+                                <field name="schedule_days_behind"/>
+                            </group>
+                            <group col="4" string="3. Billing">
+                                <field name="billing_health" widget="badge"/>
+                                <field name="billing_gap_percent"/>
+                            </group>
+                            <group col="4" string="4. Collection">
+                                <field name="collection_health" widget="badge"/>
+                                <field name="collection_gap" widget="monetary"/>
+                            </group>
+                            <group col="4" string="5. Subcontractor Risk">
+                                <field name="subcontractor_health" widget="badge"/>
+                                <field name="unpaid_subcontractor_amount" widget="monetary"/>
+                            </group>
+                            <group col="4" string="6. Documents">
+                                <field name="document_health" widget="badge"/>
+                                <field name="missing_documents_count"/>
+                            </group>
+                            <group col="4" string="7. Site Custody">
+                                <field name="custody_health" widget="badge"/>
+                                <field name="overdue_custody_count"/>
+                            </group>
+                        </page>
+                        <page string="Actions Required">
+                            <field name="action_required" nolabel="1"/>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes" nolabel="1" placeholder="Auditor notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_construction_flow_auditor_search" model="ir.ui.view">
+        <field name="name">construction.flow.auditor.search</field>
+        <field name="model">construction.flow.auditor</field>
+        <field name="arch" type="xml">
+            <search string="Flow Audits">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="auditor_id"/>
+                <field name="date"/>
+                <filter name="red" string="High Risk" domain="[('overall_risk_level','=','red')]"/>
+                <filter name="yellow" string="Medium Risk" domain="[('overall_risk_level','=','yellow')]"/>
+                <filter name="green" string="Low Risk" domain="[('overall_risk_level','=','green')]"/>
+                <separator/>
+                <filter name="by_project" string="Project" context="{'group_by':'project_id'}"/>
+                <filter name="by_risk" string="Risk Level" context="{'group_by':'overall_risk_level'}"/>
+                <filter name="by_date" string="Date" context="{'group_by':'date'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_construction_flow_auditor" model="ir.actions.act_window">
+        <field name="name">Flow Audits</field>
+        <field name="res_model">construction.flow.auditor</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the first Project Flow Audit</p>
+        </field>
+    </record>
+
+</odoo>

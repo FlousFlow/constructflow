@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Add "المشروعات" tab to partner form -->
+    <record id="view_res_partner_construction_projects" model="ir.ui.view">
+        <field name="name">res.partner.construction.projects.tab</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='internal_notes']" position="after">
+                <page string="Projects" name="construction_projects">
+                    <field name="construction_project_ids" nolabel="1"/>
+                </page>
+                <page string="Analytic" name="analytic">
+                    <div class="oe_button_box" name="analytic_actions">
+                        <button name="action_open_analytic_items"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-bar-chart"
+                                string="Analytic Report for All Projects"
+                                help="Open analytic account statement for all client projects"/>
+                    </div>
+                    <group string="Analytic Summary">
+                        <field name="construction_project_count"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

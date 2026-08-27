@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Add boq_line_id to certificate line form and list views -->
+    <record id="view_certificate_line_boq_bridge" model="ir.ui.view">
+        <field name="name">construction.certificate.line.boq.bridge</field>
+        <field name="model">construction.certificate</field>
+        <field name="inherit_id" ref="ff_construction_ultimate.view_construction_certificate_form"/>
+        <field name="arch" type="xml">
+            <!-- Add boq_line_id to the lines list (before cost_code_id) -->
+            <xpath expr="//field[@name='line_ids']//list//field[@name='cost_code_id']" position="before">
+                <field name="boq_line_id"/>
+            </xpath>
+            <!-- Add boq_line_id to the lines form (before cost_code_id) -->
+            <xpath expr="//field[@name='line_ids']//form//field[@name='cost_code_id']" position="before">
+                <field name="boq_line_id"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

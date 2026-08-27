@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ -->
+    <!-- DEMO: Site Custodies for Egyptian Residential Project         -->
+    <!-- عهد الموقع                                                     -->
+    <!-- Load order: 4th (depends on ff_construction_material_request) -->
+    <!-- ============================================================ -->
+
+    <!-- SC-001: Site Engineer Custody - Approved -->
+    <record id="demo_custody_1" model="construction.site.custody">
+        <field name="name">عهدة رقم SC-2026-001</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="site_id" ref="ff_construction_base.demo_site_main"/>
+        <field name="partner_id" ref="base.user_admin"/>
+        <field name="date_request">2026-03-01</field>
+        <field name="date_due">2026-03-31</field>
+        <field name="requested_amount" eval="45000.00"/>
+        <field name="approved_amount" eval="40000.00"/>
+        <field name="state">approved</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="demo_custody_1_line_1" model="construction.site.custody.settlement.line">
+        <field name="custody_id" ref="demo_custody_1"/>
+        <field name="date">2026-03-05</field>
+        <field name="description">مصاريف نقل مخلفات الحفر</field>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_earthworks"/>
+        <field name="amount" eval="12000.00"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_custody_1_line_2" model="construction.site.custody.settlement.line">
+        <field name="custody_id" ref="demo_custody_1"/>
+        <field name="date">2026-03-12</field>
+        <field name="description">شراء أدوات سلامة للعمال (خوذات وسترات)</field>
+        <field name="cost_code_id" ref="ff_construction_base.cost_code_site_expense"/>
+        <field name="amount" eval="8500.00"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_custody_1_line_3" model="construction.site.custody.settlement.line">
+        <field name="custody_id" ref="demo_custody_1"/>
+        <field name="date">2026-03-20</field>
+        <field name="description">مصاريف وقود وسولار للمعدات</field>
+        <field name="cost_code_id" ref="ff_construction_base.cost_code_equipment"/>
+        <field name="amount" eval="9500.00"/>
+        <field name="state">submitted</field>
+    </record>
+
+    <!-- SC-002: Office Custody - Submitted -->
+    <record id="demo_custody_2" model="construction.site.custody">
+        <field name="name">عهدة رقم SC-2026-002</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="site_id" ref="ff_construction_base.demo_site_office"/>
+        <field name="partner_id" ref="base.user_admin"/>
+        <field name="date_request">2026-04-10</field>
+        <field name="date_due">2026-05-10</field>
+        <field name="requested_amount" eval="25000.00"/>
+        <field name="state">submitted</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="demo_custody_2_line_1" model="construction.site.custody.settlement.line">
+        <field name="custody_id" ref="demo_custody_2"/>
+        <field name="date">2026-04-12</field>
+        <field name="description">مصاريف إدارية - قرطاسية وطباعة</field>
+        <field name="cost_code_id" ref="ff_construction_base.cost_code_overhead"/>
+        <field name="amount" eval="3200.00"/>
+        <field name="state">submitted</field>
+    </record>
+
+    <record id="demo_custody_2_line_2" model="construction.site.custody.settlement.line">
+        <field name="custody_id" ref="demo_custody_2"/>
+        <field name="date">2026-04-18</field>
+        <field name="description">مصاريف مياه شرب ووجبات للعمال</field>
+        <field name="cost_code_id" ref="ff_construction_base.cost_code_site_expense"/>
+        <field name="amount" eval="1800.00"/>
+        <field name="state">draft</field>
+    </record>
+
+</odoo>

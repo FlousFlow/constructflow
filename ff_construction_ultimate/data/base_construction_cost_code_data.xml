@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Default cost codes for construction -->
+        <record id="cost_code_materials" model="construction.cost.code">
+            <field name="name">Materials</field>
+            <field name="code">MAT-001</field>
+            <field name="cost_type">material</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="cost_code_concrete" model="construction.cost.code">
+            <field name="name">Concrete Works</field>
+            <field name="code">MAT-CON</field>
+            <field name="cost_type">material</field>
+            <field name="parent_id" ref="cost_code_materials"/>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="cost_code_steel" model="construction.cost.code">
+            <field name="name">Steel Reinforcement</field>
+            <field name="code">MAT-STL</field>
+            <field name="cost_type">material</field>
+            <field name="parent_id" ref="cost_code_materials"/>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="cost_code_finishing" model="construction.cost.code">
+            <field name="name">Finishing Materials</field>
+            <field name="code">MAT-FIN</field>
+            <field name="cost_type">material</field>
+            <field name="parent_id" ref="cost_code_materials"/>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="cost_code_labor" model="construction.cost.code">
+            <field name="name">Labor</field>
+            <field name="code">LAB-001</field>
+            <field name="cost_type">labor</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="cost_code_subcontractor" model="construction.cost.code">
+            <field name="name">Subcontractors</field>
+            <field name="code">SUB-001</field>
+            <field name="cost_type">subcontractor</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="cost_code_equipment" model="construction.cost.code">
+            <field name="name">Equipment</field>
+            <field name="code">EQP-001</field>
+            <field name="cost_type">equipment</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="cost_code_overhead" model="construction.cost.code">
+            <field name="name">Overhead</field>
+            <field name="code">OVH-001</field>
+            <field name="cost_type">overhead</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="cost_code_site_expense" model="construction.cost.code">
+            <field name="name">Site Expenses</field>
+            <field name="code">SIT-001</field>
+            <field name="cost_type">site_expense</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+        <record id="cost_code_other" model="construction.cost.code">
+            <field name="name">Other Costs</field>
+            <field name="code">OTH-001</field>
+            <field name="cost_type">other</field>
+            <field name="company_id" ref="base.main_company"/>
+        </record>
+
+    </data>
+</odoo>

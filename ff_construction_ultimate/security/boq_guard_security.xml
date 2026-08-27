@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <record id="group_construction_boq_manager" model="res.groups">
+            <field name="name">BOQ Manager</field>
+            <field name="privilege_id" ref="ff_construction_ultimate.privilege_construction"/>
+            <field name="implied_ids" eval="[(4, ref('ff_construction_ultimate.group_construction_manager'))]"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_construction_subcontract_certificate_tree" model="ir.ui.view">
+        <field name="name">construction.subcontract.certificate.tree</field>
+        <field name="model">construction.subcontract.certificate</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'paid'"
+                  decoration-info="state == 'billed'">
+                <field name="name"/>
+                <field name="subcontract_id"/>
+                <field name="subcontractor_id"/>
+                <field name="date"/>
+                <field name="gross_amount" widget="monetary"/>
+                <field name="retention_amount" widget="monetary"/>
+                <field name="advance_deduction_amount" widget="monetary"/>
+                <field name="net_amount" widget="monetary"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_construction_subcontract_certificate_form" model="ir.ui.view">
+        <field name="name">construction.subcontract.certificate.form</field>
+        <field name="model">construction.subcontract.certificate</field>
+        <field name="arch" type="xml">
+            <form string="Certificate">
+                <header>
+                    <field name="has_purchase_lines" invisible="1"/>
+                    <field name="has_service_lines" invisible="1"/>
+                    <button name="action_submit" type="object"
+                            string="Submit" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_engineer_approve" type="object"
+                            string="Engineer Approve"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_accountant_review" type="object"
+                            string="Accountant Review"
+                            invisible="state != 'engineer_approved'"/>
+                    <button name="action_approve" type="object"
+                            string="Approve"
+                            invisible="state != 'accountant_review'"/>
+                    <field name="budget_override"
+                           invisible="state != 'accountant_review'"
+                           groups="ff_construction_ultimate.group_construction_manager"
+                           string="Budget Override"/>
+                    <!-- Proper procurement flow: Create PO → user receives stock → Create Bill -->
+                    <button name="action_create_purchase_order" type="object"
+                            string="Create Purchase Order"
+                            class="btn-primary"
+                            invisible="state != 'approved' or purchase_order_id != False or not has_purchase_lines"
+                            help="Create a draft Purchase Order for stockable items. Complete the procurement flow manually."/>
+                    <button name="action_create_vendor_bill" type="object"
+                            string="Create Routed Vendor Bill"
+                            class="btn-primary"
+                            invisible="state != 'approved' or vendor_bill_id != False"
+                            help="Create one bill: purchase lines retain PO traceability and service lines are billed directly."/>
+                    <button name="action_view_purchase_order" type="object"
+                            string="View Purchase Order"
+                            invisible="purchase_order_id == False"/>
+                    <button name="action_view_vendor_bill" type="object"
+                            string="View Vendor Bill"
+                            invisible="vendor_bill_id == False"/>
+                    <button name="action_reject" type="object"
+                            string="Reject"
+                            invisible="state not in ['submitted', 'engineer_approved', 'accountant_review']"/>
+                    <button name="action_cancel" type="object"
+                            string="Cancel"
+                            invisible="state in ['billed', 'paid', 'cancelled', 'rejected']"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group col="4">
+                        <field name="name" readonly="1"/>
+                        <field name="project_id" invisible="1"/>
+                        <field name="subcontract_id" required="1"
+                               domain="context.get('default_project_id') and [('project_id', '=', context.get('default_project_id'))] or []"/>
+                        <field name="subcontractor_id" readonly="1"/>
+                        <field name="company_id" options="{'no_create': True}"/>
+                        <field name="date" required="1"/>
+                        <field name="period_from"/>
+                        <field name="period_to"/>
+                        <field name="vendor_bill_id" readonly="1"
+                               invisible="vendor_bill_id == False"/>
+                        <field name="purchase_order_id" readonly="1"
+                               invisible="purchase_order_id == False"/>
+                    </group>
+                    <group string="Amounts" col="4">
+                        <field name="currency_id" invisible="1"/>
+                        <field name="gross_amount" widget="monetary" readonly="1"/>
+                        <field name="retention_amount" widget="monetary" readonly="1"/>
+                        <field name="advance_deduction_amount" widget="monetary" readonly="1"/>
+                        <field name="withholding_tax_amount" widget="monetary" readonly="1"/>
+                        <field name="penalty_amount" widget="monetary"/>
+                        <field name="tax_amount" widget="monetary"/>
+                        <field name="net_amount" widget="monetary" readonly="1"
+                               class="oe_inline"/>
+                    </group>
+                    <separator string="Certificate Lines" colspan="4"/>
+                    <field name="line_ids" colspan="4" nolabel="1">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="subcontract_line_id" required="1"
+                                   domain="[('subcontract_id', '=', parent.subcontract_id)]"/>
+                            <field name="product_id" readonly="1"/>
+                            <field name="billing_route" readonly="1"/>
+                            <field name="description" readonly="1"/>
+                            <field name="previous_qty" readonly="1"/>
+                            <field name="current_qty"/>
+                            <field name="cumulative_qty" readonly="1"/>
+                            <field name="unit_price" widget="monetary" readonly="1"/>
+                            <field name="current_amount" widget="monetary" readonly="1"/>
+                            <field name="remaining_qty" readonly="1"/>
+                            <field name="purchase_line_id" readonly="1" optional="hide"/>
+                        </list>
+                    </field>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_construction_subcontract_certificate" model="ir.actions.act_window">
+        <field name="name">Certificates</field>
+        <field name="res_model">construction.subcontract.certificate</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_constructflow_subcontractors"
+              name="Subcontractors"
+              parent="ff_construction_ultimate.menu_constructflow_root"
+              sequence="30"/>
+
+    <menuitem id="menu_constructflow_subcontract"
+              name="Subcontracts"
+              parent="menu_constructflow_subcontractors"
+              sequence="10"
+              action="action_construction_subcontract"/>
+
+    <menuitem id="menu_constructflow_certificate"
+              name="Certificates"
+              parent="menu_constructflow_subcontractors"
+              sequence="20"
+              action="action_construction_subcontract_certificate"/>
+
+</odoo>

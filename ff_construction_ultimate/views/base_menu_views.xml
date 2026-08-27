@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== CONSTRUCTFLOW MAIN MENU ==================== -->
+    <menuitem id="menu_constructflow_root"
+              name="ConstructFlow"
+              sequence="90"
+              web_icon="ff_construction_ultimate,static/description/icon.png"/>
+
+    <!-- Dedicated operational list; Dashboard is reserved for financial KPIs. -->
+    <record id="menu_constructflow_project_list" model="ir.ui.menu">
+        <field name="name">Construction Projects</field>
+        <field name="parent_id" ref="menu_constructflow_root"/>
+        <field name="action" ref="action_construction_project_egypt"/>
+        <field name="sequence">10</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <!-- ==================== SITE OPERATIONS MENU ==================== -->
+    <menuitem id="menu_constructflow_operations"
+              name="Site Operations"
+              parent="menu_constructflow_root"
+              sequence="20"/>
+
+    <menuitem id="menu_constructflow_sites"
+              name="Sites"
+              parent="menu_constructflow_operations"
+              sequence="10"
+              action="action_construction_site"/>
+
+    <menuitem id="menu_constructflow_labor"
+              name="Labor"
+              parent="menu_constructflow_operations"
+              sequence="20"
+              action="action_construction_labor"/>
+
+    <menuitem id="menu_constructflow_equipment"
+              name="Equipment"
+              parent="menu_constructflow_operations"
+              sequence="30"
+              action="action_construction_equipment"/>
+
+    <!-- ==================== FINANCE MENU ==================== -->
+    <menuitem id="menu_constructflow_finance"
+              name="Finance"
+              parent="menu_constructflow_root"
+              sequence="15"/>
+
+    <menuitem id="menu_constructflow_certificates"
+              name="Client Certificates"
+              parent="menu_constructflow_finance"
+              sequence="10"
+              action="action_construction_certificate"/>
+
+    <menuitem id="menu_constructflow_advances"
+              name="Client Advances"
+              parent="menu_constructflow_finance"
+              sequence="20"
+              action="action_construction_advance"/>
+
+    <menuitem id="menu_constructflow_retentions"
+              name="Retentions"
+              parent="menu_constructflow_finance"
+              sequence="30"
+              action="action_construction_retention"/>
+
+    <!-- Contracts and VOs hidden — redundant with project fields -->
+
+
+    <!-- ==================== MONITORING MENU ==================== -->
+    <menuitem id="menu_constructflow_monitoring"
+              name="Monitoring"
+              parent="menu_constructflow_root"
+              sequence="18"/>
+
+    <!-- Legacy manual snapshot screen. Retained for existing records/API
+         compatibility but hidden because the live dashboard owns these KPIs. -->
+    <record id="menu_constructflow_flow_audits" model="ir.ui.menu">
+        <field name="name">Flow Audits</field>
+        <field name="parent_id" ref="menu_constructflow_monitoring"/>
+        <field name="sequence">10</field>
+        <field name="action" ref="action_construction_flow_auditor"/>
+        <field name="active" eval="False"/>
+    </record>
+    <!-- ==================== CONFIGURATION MENU ==================== -->
+    <menuitem id="menu_constructflow_configuration"
+              name="Setup"
+              parent="menu_constructflow_root"
+              sequence="100"/>
+
+    <menuitem id="menu_constructflow_cost_codes"
+              name="Cost Codes"
+              parent="menu_constructflow_configuration"
+              sequence="10"
+              action="action_construction_cost_code"/>
+
+    <menuitem id="menu_constructflow_document_types"
+              name="Document Types"
+              parent="menu_constructflow_configuration"
+              action="action_construction_document_type"
+              sequence="20"/>
+
+    <menuitem id="menu_constructflow_required_documents"
+              name="Required Document Rules"
+              parent="menu_constructflow_configuration"
+              action="action_construction_required_document_rule"
+              sequence="30"/>
+
+    <menuitem id="menu_constructflow_guarantee_checks"
+              name="Guarantee Checks"
+              parent="menu_constructflow_root"
+              action="action_construction_guarantee_check"
+              sequence="30"/>
+
+    <!-- NOTE: We intentionally do NOT hide the standard Projects menu.
+         Users with non-construction projects need access to it. -->
+
+</odoo>

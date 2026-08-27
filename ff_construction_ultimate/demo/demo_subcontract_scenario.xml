@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- DEMO: Egyptian Construction Subcontractor Scenario             -->
+    <!-- مشروع: عمارة سكنية - التجمع الخامس                              -->
+    <!-- مقاول باطن: أعمال الخرسانة المسلحة                              -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+
+    <!-- Subcontract 1: أعمال خرسانة -->
+    <record id="demo_subcontract_concrate" model="construction.subcontract">
+        <field name="name">عقد مقاولة رقم SUB-2026-DEMO-001</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="subcontractor_id" ref="base.res_partner_2"/>
+        <field name="contract_date">2026-01-15</field>
+        <field name="start_date">2026-02-01</field>
+        <field name="end_date">2026-08-30</field>
+        <field name="advance_payment_amount">50000</field>
+        <field name="advance_payment_rate">10</field>
+        <field name="retention_rate">5</field>
+        <field name="retention_cap_amount">25000</field>
+        <field name="state">active</field>
+    </record>
+
+    <!-- Subcontract Line 1: توريد وصب خرسانة C30 للأساسات -->
+    <record id="demo_sub_line_concrete_foundation" model="construction.subcontract.line">
+        <field name="subcontract_id" ref="demo_subcontract_concrate"/>
+        <field name="sequence">10</field>
+        <field name="description">توريد وصب خرسانة مسلحة C30 للأساسات — شامل الشدة والحديد</field>
+        <field name="quantity">120</field>
+        <field name="unit_price">850</field>
+        <field name="uom_id" ref="uom.product_uom_cubic_meter"/>
+    </record>
+
+    <!-- Subcontract Line 2: توريد وصب خرسانة C25 للأعمدة -->
+    <record id="demo_sub_line_concrete_columns" model="construction.subcontract.line">
+        <field name="subcontract_id" ref="demo_subcontract_concrate"/>
+        <field name="sequence">20</field>
+        <field name="description">توريد وصب خرسانة مسلحة C25 للأعمدة — شامل الشدة والحديد</field>
+        <field name="quantity">85</field>
+        <field name="unit_price">800</field>
+        <field name="uom_id" ref="uom.product_uom_cubic_meter"/>
+    </record>
+
+    <!-- Subcontract Line 3: توريد وصب خرسانة C25 للأسقف -->
+    <record id="demo_sub_line_concrete_slabs" model="construction.subcontract.line">
+        <field name="subcontract_id" ref="demo_subcontract_concrate"/>
+        <field name="sequence">30</field>
+        <field name="description">توريد وصب خرسانة مسلحة C25 للأسقف — شامل الشدة والحديد</field>
+        <field name="quantity">200</field>
+        <field name="unit_price">780</field>
+        <field name="uom_id" ref="uom.product_uom_cubic_meter"/>
+    </record>
+
+    <!-- Certificate 1: مستخلص رقم 1 — أساسات -->
+    <record id="demo_certificate_1" model="construction.subcontract.certificate">
+        <field name="name">مستخلص رقم 1 — أعمال الأساسات</field>
+        <field name="subcontract_id" ref="demo_subcontract_concrate"/>
+        <field name="date">2026-03-15</field>
+        <field name="period_from">2026-02-01</field>
+        <field name="period_to">2026-03-15</field>
+        <field name="state">approved</field>
+        <field name="notes">تم الانتهاء من صب الأساسات بالكامل — 120م³ خرسانة C30</field>
+    </record>
+
+    <!-- Certificate 1 Lines -->
+    <record id="demo_cert_1_line_1" model="construction.subcontract.certificate.line">
+        <field name="certificate_id" ref="demo_certificate_1"/>
+        <field name="subcontract_line_id" ref="demo_sub_line_concrete_foundation"/>
+        <field name="sequence">10</field>
+        <field name="previous_qty">0</field>
+        <field name="current_qty">120</field>
+        <field name="unit_price">850</field>
+        <field name="description">صب خرسانة C30 للأساسات — كامل الكمية</field>
+    </record>
+
+    <!-- Certificate 2: مستخلص رقم 2 — أعمدة الدور الأرضي -->
+    <record id="demo_certificate_2" model="construction.subcontract.certificate">
+        <field name="name">مستخلص رقم 2 — أعمدة الدور الأرضي</field>
+        <field name="subcontract_id" ref="demo_subcontract_concrate"/>
+        <field name="date">2026-04-20</field>
+        <field name="period_from">2026-03-16</field>
+        <field name="period_to">2026-04-20</field>
+        <field name="state">draft</field>
+        <field name="notes">تم صب 40م³ من أعمدة الدور الأرضي — متبقي 45م³</field>
+    </record>
+
+    <!-- Certificate 2 Lines -->
+    <record id="demo_cert_2_line_1" model="construction.subcontract.certificate.line">
+        <field name="certificate_id" ref="demo_certificate_2"/>
+        <field name="subcontract_line_id" ref="demo_sub_line_concrete_columns"/>
+        <field name="sequence">10</field>
+        <field name="previous_qty">0</field>
+        <field name="current_qty">40</field>
+        <field name="unit_price">800</field>
+        <field name="description">صب خرسانة C25 للأعمدة — 40م³ من أصل 85م³</field>
+    </record>
+
+</odoo>

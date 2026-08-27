@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_constructflow_dashboard"
+              name="Dashboard"
+              parent="ff_construction_ultimate.menu_constructflow_root"
+              sequence="5"
+              action="ff_construction_ultimate.action_project_cost_summary"/>
+
+    <menuitem id="menu_constructflow_reports"
+              name="Reports"
+              parent="ff_construction_ultimate.menu_constructflow_root"
+              sequence="40"/>
+
+    <!-- Dashboard already opens the project cost summary. Keep the old XML ID
+         inactive for upgrade compatibility instead of exposing it twice. -->
+    <record id="menu_report_cost_summary" model="ir.ui.menu">
+        <field name="name">Project Cost Summary</field>
+        <field name="parent_id" ref="menu_constructflow_reports"/>
+        <field name="sequence">10</field>
+        <field name="action" ref="action_project_cost_summary"/>
+        <field name="active" eval="False"/>
+    </record>
+
+    <menuitem id="menu_report_boq_overrun"
+              name="BOQ Overrun Lines"
+              parent="menu_constructflow_reports"
+              sequence="20"
+              action="action_boq_overrun_lines"/>
+
+    <menuitem id="menu_report_overrun_alerts"
+              name="Overrun Alerts"
+              parent="menu_constructflow_reports"
+              sequence="30"
+              action="action_overrun_alerts"/>
+
+    <menuitem id="menu_report_materials_issued"
+              name="Materials Issued to Site"
+              parent="menu_constructflow_reports"
+              sequence="40"
+              action="action_materials_issued_report"/>
+
+    <menuitem id="menu_report_custody"
+              name="Site Custody Report"
+              parent="menu_constructflow_reports"
+              sequence="50"
+              action="action_custody_report"/>
+
+    <menuitem id="menu_report_certificate"
+              name="Subcontractor Certificate Report"
+              parent="menu_constructflow_reports"
+              sequence="60"
+              action="action_certificate_report"/>
+
+    <menuitem id="menu_report_cost_code_analysis"
+              name="Cost Code Analysis"
+              parent="menu_constructflow_reports"
+              sequence="70"
+              action="action_cost_code_analysis"/>
+
+</odoo>

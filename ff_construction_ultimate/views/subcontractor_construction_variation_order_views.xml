@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_construction_vo_form" model="ir.ui.view">
+        <field name="name">construction.variation.order.form</field>
+        <field name="model">construction.variation.order</field>
+        <field name="arch" type="xml">
+            <form string="Variation Order">
+                <header>
+                    <button name="action_submit" type="object" string="Submit"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve"
+                            groups="ff_construction_ultimate.group_construction_manager"
+                            invisible="state != 'submitted'"/>
+                    <button name="action_apply" type="object" string="Apply"
+                            groups="ff_construction_ultimate.group_construction_manager"
+                            class="btn-primary" invisible="state != 'approved'"
+                            confirm="This will permanently change the subcontract amount. Continue?"/>
+                    <button name="action_reject" type="object" string="Reject"
+                            invisible="state not in ('submitted', 'approved')"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ['applied', 'cancelled', 'rejected']"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group col="4">
+                        <field name="subcontract_id" required="1"/>
+                        <field name="subcontractor_id" readonly="1"/>
+                        <field name="project_id" readonly="1"/>
+                        <field name="company_id" options="{'no_create': True}"/>
+                        <field name="date" required="1"/>
+                        <field name="vo_type" required="1" widget="radio"/>
+                        <field name="amount" widget="monetary" required="1"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                    <group string="Contract Impact" col="4">
+                        <field name="previous_contract_amount" widget="monetary" readonly="1"/>
+                        <field name="new_contract_amount" widget="monetary" readonly="1"
+                               class="oe_inline"/>
+                    </group>
+                    <group string="Justification">
+                        <field name="reason" nolabel="1" placeholder="Explain why this variation is needed..."/>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1"/>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_construction_vo_tree" model="ir.ui.view">
+        <field name="name">construction.variation.order.tree</field>
+        <field name="model">construction.variation.order</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'applied'">
+                <field name="name"/>
+                <field name="subcontract_id"/>
+                <field name="vo_type"/>
+                <field name="amount" widget="monetary"/>
+                <field name="previous_contract_amount" widget="monetary"/>
+                <field name="new_contract_amount" widget="monetary"/>
+                <field name="date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_construction_vo" model="ir.actions.act_window">
+        <field name="name">Variation Orders</field>
+        <field name="res_model">construction.variation.order</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Add VO smart button to subcontract form -->
+    <record id="view_subcontract_form_vo_button" model="ir.ui.view">
+        <field name="name">construction.subcontract.form.vo.button</field>
+        <field name="model">construction.subcontract</field>
+        <field name="inherit_id" ref="view_construction_subcontract_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button name="%(action_construction_vo)d" type="action"
+                        class="oe_stat_button" icon="fa-exchange"
+                        context="{'default_subcontract_id': id}">
+                    <div class="o_stat_info">
+                        <field name="vo_count" widget="statinfo"/>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_constructflow_boq"
+              name="BOQ &amp; Budget"
+              parent="ff_construction_ultimate.menu_constructflow_root"
+              sequence="15"/>
+
+    <menuitem id="menu_constructflow_boq_lines"
+              name="BOQ Lines"
+              parent="menu_constructflow_boq"
+              sequence="10"
+              action="action_construction_boq_line"/>
+
+    <menuitem id="menu_constructflow_boq_import"
+              name="Import BOQ"
+              parent="menu_constructflow_boq"
+              sequence="20"
+              action="action_boq_import_wizard"/>
+
+    <menuitem id="menu_stock_transfer"
+              name="Stock Transfers"
+              parent="ff_construction_ultimate.menu_constructflow_operations"
+              action="action_stock_transfer"
+              sequence="35"/>
+
+</odoo>

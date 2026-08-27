@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ -->
+    <!-- DEMO: BOQ Lines for Egyptian Residential Project             -->
+    <!-- ٢٣ بند مقايسة (واقعي لعمارة سكنية مصرية)                       -->
+    <!-- Load order: 2nd (depends on ff_construction_base)            -->
+    <!-- ============================================================ -->
+
+    <!-- Section: الأعمال المدنية (Civil Works) -->
+    <record id="demo_boq_section_civil" model="construction.boq.line">
+        <field name="name">الأعمال المدنية</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="section" eval="True"/>
+        <field name="sequence" eval="1"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_001" model="construction.boq.line">
+        <field name="name">حفر أساسات حتى منسوب التأسيس</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_civil"/>
+        <field name="sequence" eval="10"/>
+        <field name="item_code">CIV-001</field>
+        <field name="description">حفر ميكانيكي لجميع أنواع التربة حتى عمق ٣ متر من سطح الأرض الطبيعية وتحميل الناتج على سيارات نقله خارج الموقع</field>
+        <field name="uom_id" ref="uom.product_uom_cubic_meter"/>
+        <field name="quantity_contract" eval="3200.00"/>
+        <field name="unit_sale_price" eval="120.00"/>
+        <field name="unit_estimated_cost" eval="95.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_earthworks"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_002" model="construction.boq.line">
+        <field name="name">الردم حول الأساسات</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_civil"/>
+        <field name="sequence" eval="20"/>
+        <field name="item_code">CIV-002</field>
+        <field name="description">ردم حول الأساسات برمل نظيف على طبقات سمك ٢٥ سم مع الدمك والرش بالماء</field>
+        <field name="uom_id" ref="uom.product_uom_cubic_meter"/>
+        <field name="quantity_contract" eval="1200.00"/>
+        <field name="unit_sale_price" eval="85.00"/>
+        <field name="unit_estimated_cost" eval="65.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_earthworks"/>
+        <field name="state">approved</field>
+    </record>
+
+    <!-- Section: الخرسانة المسلحة (Reinforced Concrete) -->
+    <record id="demo_boq_section_concrete" model="construction.boq.line">
+        <field name="name">الخرسانة المسلحة</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="section" eval="True"/>
+        <field name="sequence" eval="2"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_003" model="construction.boq.line">
+        <field name="name">خرسانة مسلحة C30 للأساسات</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_concrete"/>
+        <field name="sequence" eval="10"/>
+        <field name="item_code">CON-001</field>
+        <field name="description">خرسانة مسلحة جاهزة درجة C30 للأساسات والرقاب والقواعد المسلحة تشمل النجارة والحدادة والصب</field>
+        <field name="uom_id" ref="uom.product_uom_cubic_meter"/>
+        <field name="quantity_contract" eval="580.00"/>
+        <field name="unit_sale_price" eval="4500.00"/>
+        <field name="unit_estimated_cost" eval="3800.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_concrete_works"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_004" model="construction.boq.line">
+        <field name="name">خرسانة مسلحة C30 للأعمدة</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_concrete"/>
+        <field name="sequence" eval="20"/>
+        <field name="item_code">CON-002</field>
+        <field name="description">خرسانة مسلحة جاهزة C30 للأعمدة حتى منسوب السقف تشمل النجارة والحدادة والصب والمعالجة</field>
+        <field name="uom_id" ref="uom.product_uom_cubic_meter"/>
+        <field name="quantity_contract" eval="320.00"/>
+        <field name="unit_sale_price" eval="4800.00"/>
+        <field name="unit_estimated_cost" eval="4100.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_concrete_works"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_005" model="construction.boq.line">
+        <field name="name">خرسانة مسلحة C25 للأسقف</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_concrete"/>
+        <field name="sequence" eval="30"/>
+        <field name="item_code">CON-003</field>
+        <field name="description">خرسانة مسلحة جاهزة C25 للأسقف المصمتة والكمرات تشمل النجارة والحدادة والصب</field>
+        <field name="uom_id" ref="uom.product_uom_cubic_meter"/>
+        <field name="quantity_contract" eval="650.00"/>
+        <field name="unit_sale_price" eval="4200.00"/>
+        <field name="unit_estimated_cost" eval="3600.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_concrete_works"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_006" model="construction.boq.line">
+        <field name="name">حديد تسليح عالى المقاومة ١٦ مم</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_concrete"/>
+        <field name="sequence" eval="40"/>
+        <field name="item_code">CON-004</field>
+        <field name="description">توريد وتركيب حديد تسليح عالي المقاومة قطر ١٦ مم يشمل القص والتشكيل والتركيب</field>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="quantity_contract" eval="42000.00"/>
+        <field name="unit_sale_price" eval="65.00"/>
+        <field name="unit_estimated_cost" eval="55.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.cost_code_steel"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_007" model="construction.boq.line">
+        <field name="name">حديد تسليح عالى المقاومة ١٢ مم</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_concrete"/>
+        <field name="sequence" eval="50"/>
+        <field name="item_code">CON-005</field>
+        <field name="description">توريد وتركيب حديد تسليح عالي المقاومة قطر ١٢ مم يشمل القص والتشكيل والتركيب</field>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="quantity_contract" eval="28000.00"/>
+        <field name="unit_sale_price" eval="62.00"/>
+        <field name="unit_estimated_cost" eval="52.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.cost_code_steel"/>
+        <field name="state">approved</field>
+    </record>
+
+    <!-- Section: أعمال المبانى (Masonry) -->
+    <record id="demo_boq_section_masonry" model="construction.boq.line">
+        <field name="name">أعمال المبانى</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="section" eval="True"/>
+        <field name="sequence" eval="3"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_008" model="construction.boq.line">
+        <field name="name">مبانى طوب أحمر مصمت ٢٥ سم</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_masonry"/>
+        <field name="sequence" eval="10"/>
+        <field name="item_code">MAS-001</field>
+        <field name="description">مباني طوب أحمر ضلع ٢٥ سم بالمونة الأسمنتية ٣:١</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+        <field name="quantity_contract" eval="4800.00"/>
+        <field name="unit_sale_price" eval="280.00"/>
+        <field name="unit_estimated_cost" eval="230.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_block_works"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_009" model="construction.boq.line">
+        <field name="name">مبانى طوب أحمر مصمت ١٢ سم</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_masonry"/>
+        <field name="sequence" eval="20"/>
+        <field name="item_code">MAS-002</field>
+        <field name="description">مباني طوب أحمر ضلع ١٢ سم للقواطيع الداخلية</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+        <field name="quantity_contract" eval="2200.00"/>
+        <field name="unit_sale_price" eval="180.00"/>
+        <field name="unit_estimated_cost" eval="140.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_block_works"/>
+        <field name="state">approved</field>
+    </record>
+
+    <!-- Section: التشطيبات (Finishing) -->
+    <record id="demo_boq_section_finishing" model="construction.boq.line">
+        <field name="name">أعمال التشطيبات</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="section" eval="True"/>
+        <field name="sequence" eval="4"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_010" model="construction.boq.line">
+        <field name="name">محارة داخلية أسمنتية على الحوائط</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_finishing"/>
+        <field name="sequence" eval="10"/>
+        <field name="item_code">FIN-001</field>
+        <field name="description">محارة أسمنتية داخلية بسمك ٢ سم من الأسمنت والرمل بنسبة ٣:١</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+        <field name="quantity_contract" eval="8500.00"/>
+        <field name="unit_sale_price" eval="95.00"/>
+        <field name="unit_estimated_cost" eval="75.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_plaster_works"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_011" model="construction.boq.line">
+        <field name="name">محارة خارجية أسمنتية على الواجهات</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_finishing"/>
+        <field name="sequence" eval="20"/>
+        <field name="item_code">FIN-002</field>
+        <field name="description">محارة أسمنتية خارجية بسمك ٣ سم مع إضافة مواد مانعة للرطوبة</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+        <field name="quantity_contract" eval="2400.00"/>
+        <field name="unit_sale_price" eval="140.00"/>
+        <field name="unit_estimated_cost" eval="115.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_plaster_works"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_012" model="construction.boq.line">
+        <field name="name">سيراميك أرضيات ٦٠×٦٠ درجة أولى</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_finishing"/>
+        <field name="sequence" eval="30"/>
+        <field name="item_code">FIN-003</field>
+        <field name="description">توريد وتركيب سيراميك أرضيات ٦٠×٦٠ سم درجة أولى مع سقية الفواصل</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+        <field name="quantity_contract" eval="3400.00"/>
+        <field name="unit_sale_price" eval="420.00"/>
+        <field name="unit_estimated_cost" eval="350.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_flooring"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_013" model="construction.boq.line">
+        <field name="name">سيراميك حوائط حمامات ٣٠×٦٠</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_finishing"/>
+        <field name="sequence" eval="40"/>
+        <field name="item_code">FIN-004</field>
+        <field name="description">توريد وتركيب سيراميك حوائط ٣٠×٦٠ سم للمطابخ والحمامات</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+        <field name="quantity_contract" eval="1800.00"/>
+        <field name="unit_sale_price" eval="350.00"/>
+        <field name="unit_estimated_cost" eval="290.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_flooring"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_014" model="construction.boq.line">
+        <field name="name">دهانات بلاستيك للحوائط الداخلية</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_finishing"/>
+        <field name="sequence" eval="50"/>
+        <field name="item_code">FIN-005</field>
+        <field name="description">دهانات بلاستيك جوتن ٣ أوجه (معجون + برايمر + أوجه)</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+        <field name="quantity_contract" eval="8500.00"/>
+        <field name="unit_sale_price" eval="125.00"/>
+        <field name="unit_estimated_cost" eval="100.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_painting"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_015" model="construction.boq.line">
+        <field name="name">دهانات خارجية جرافياتو للواجهات</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_finishing"/>
+        <field name="sequence" eval="60"/>
+        <field name="item_code">FIN-006</field>
+        <field name="description">دهانات خارجية جرافياتو مقاومة للعوامل الجوية</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+        <field name="quantity_contract" eval="2400.00"/>
+        <field name="unit_sale_price" eval="180.00"/>
+        <field name="unit_estimated_cost" eval="145.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_painting"/>
+        <field name="state">approved</field>
+    </record>
+
+    <!-- Section: الألوميتال والنجارة -->
+    <record id="demo_boq_section_aluminum" model="construction.boq.line">
+        <field name="name">أعمال الألوميتال والنجارة</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="section" eval="True"/>
+        <field name="sequence" eval="5"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_016" model="construction.boq.line">
+        <field name="name">شبابيك ألوميتال ١٢٠×١٥٠ سم</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_aluminum"/>
+        <field name="sequence" eval="10"/>
+        <field name="item_code">ALU-001</field>
+        <field name="description">توريد وتركيب شبابيك ألوميتال فضي ١٢٠×١٥٠ سم مفصلي زجاج ٦ مم</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="quantity_contract" eval="48.00"/>
+        <field name="unit_sale_price" eval="5200.00"/>
+        <field name="unit_estimated_cost" eval="4300.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_aluminum"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_017" model="construction.boq.line">
+        <field name="name">أبواب خشب زان ١٠٠×٢٢٠ سم</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_aluminum"/>
+        <field name="sequence" eval="20"/>
+        <field name="item_code">ALU-002</field>
+        <field name="description">توريد وتركيب أبواب خشب زان كبس شامل الحلق والدرف والإكسسوارات</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="quantity_contract" eval="36.00"/>
+        <field name="unit_sale_price" eval="7800.00"/>
+        <field name="unit_estimated_cost" eval="6200.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_aluminum"/>
+        <field name="state">approved</field>
+    </record>
+
+    <!-- Section: الكهرباء -->
+    <record id="demo_boq_section_electrical" model="construction.boq.line">
+        <field name="name">الأعمال الكهربائية</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="section" eval="True"/>
+        <field name="sequence" eval="6"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_018" model="construction.boq.line">
+        <field name="name">كابلات تغذية رئيسية ٤×١٦ مم²</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_electrical"/>
+        <field name="sequence" eval="10"/>
+        <field name="item_code">ELE-001</field>
+        <field name="description">توريد ومد كابلات كهرباء ٤×١٦ مم² للتغذية الرئيسية</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+        <field name="quantity_contract" eval="850.00"/>
+        <field name="unit_sale_price" eval="280.00"/>
+        <field name="unit_estimated_cost" eval="230.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_electrical"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_019" model="construction.boq.line">
+        <field name="name">لوحة توزيع رئيسية ٢٤ خط</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_electrical"/>
+        <field name="sequence" eval="20"/>
+        <field name="item_code">ELE-002</field>
+        <field name="description">توريد وتركيب لوحة توزيع رئيسية ٢٤ خط كاملة بالمفاتيح</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="quantity_contract" eval="6.00"/>
+        <field name="unit_sale_price" eval="8500.00"/>
+        <field name="unit_estimated_cost" eval="7200.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_electrical"/>
+        <field name="state">approved</field>
+    </record>
+
+    <!-- Section: السباكة -->
+    <record id="demo_boq_section_plumbing" model="construction.boq.line">
+        <field name="name">أعمال السباكة</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="section" eval="True"/>
+        <field name="sequence" eval="7"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_020" model="construction.boq.line">
+        <field name="name">مواسير PVC صرف ٤ بوصة</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_plumbing"/>
+        <field name="sequence" eval="10"/>
+        <field name="item_code">PLU-001</field>
+        <field name="description">توريد وتركيب مواسير PVC صرف ٤ بوصة مع القطع الخاصة</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+        <field name="quantity_contract" eval="620.00"/>
+        <field name="unit_sale_price" eval="95.00"/>
+        <field name="unit_estimated_cost" eval="78.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_plumbing"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_021" model="construction.boq.line">
+        <field name="name">مواسير PPR تغذية ٢ بوصة</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_plumbing"/>
+        <field name="sequence" eval="20"/>
+        <field name="item_code">PLU-002</field>
+        <field name="description">توريد وتركيب مواسير PPR للتغذية بالمياه ٢ بوصة مع اللحام</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+        <field name="quantity_contract" eval="480.00"/>
+        <field name="unit_sale_price" eval="75.00"/>
+        <field name="unit_estimated_cost" eval="60.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_plumbing"/>
+        <field name="state">approved</field>
+    </record>
+
+    <!-- Section: أعمال الموقع -->
+    <record id="demo_boq_section_siteworks" model="construction.boq.line">
+        <field name="name">أعمال الموقع العامة</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="section" eval="True"/>
+        <field name="sequence" eval="8"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_022" model="construction.boq.line">
+        <field name="name">أرضيات خرسانية حول المبنى</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_siteworks"/>
+        <field name="sequence" eval="10"/>
+        <field name="item_code">SIT-001</field>
+        <field name="description">أرضيات خرسانية عادية حول المبنى بعرض ٣ متر للطرقات والمشايات</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+        <field name="quantity_contract" eval="450.00"/>
+        <field name="unit_sale_price" eval="320.00"/>
+        <field name="unit_estimated_cost" eval="260.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.cost_code_site_expense"/>
+        <field name="state">approved</field>
+    </record>
+
+    <record id="demo_boq_023" model="construction.boq.line">
+        <field name="name">سور خارجي من الطوب بارتفاع ٢.٥ م</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="parent_id" ref="demo_boq_section_siteworks"/>
+        <field name="sequence" eval="20"/>
+        <field name="item_code">SIT-002</field>
+        <field name="description">سور خارجي من الطوب الأحمر بارتفاع ٢.٥ متر مع أساسات خرسانية</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+        <field name="quantity_contract" eval="180.00"/>
+        <field name="unit_sale_price" eval="650.00"/>
+        <field name="unit_estimated_cost" eval="520.00"/>
+        <field name="cost_code_id" ref="ff_construction_base.cost_code_site_expense"/>
+        <field name="state">approved</field>
+    </record>
+
+</odoo>

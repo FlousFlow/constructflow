@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_constructflow_custody"
+              name="Site Custodies"
+              parent="ff_construction_ultimate.menu_constructflow_operations"
+              sequence="30"
+              action="action_construction_site_custody"/>
+    <menuitem id="menu_custody_settings" name="Custody Accounting" parent="ff_construction_ultimate.menu_constructflow_configuration" action="action_custody_settings" sequence="40"/>
+</odoo>

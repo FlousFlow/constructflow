@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ -->
+    <!-- DEMO: Egyptian Residential Building Project                  -->
+    <!-- عمارة سكنية - التجمع الخامس                                   -->
+    <!-- Load order: 1st (base module — no ConstructFlow deps)        -->
+    <!-- ============================================================ -->
+
+    <!-- ── Demo Partners ── -->
+    <record id="demo_partner_client" model="res.partner">
+        <field name="name">شركة التعمير المصرية</field>
+        <field name="company_type">company</field>
+        <field name="street">١٥ شارع التسعين الشمالي</field>
+        <field name="city">القاهرة الجديدة</field>
+        <field name="country_id" ref="base.eg"/>
+        <field name="phone">+20 2 2564 8900</field>
+        <field name="email">info@eltaameer-eg.com</field>
+        <field name="is_company" eval="True"/>
+    </record>
+
+    <record id="demo_partner_consultant" model="res.partner">
+        <field name="name">مكتب المهندس أحمد للاستشارات الهندسية</field>
+        <field name="company_type">company</field>
+        <field name="street">٢٣ شارع النزهة</field>
+        <field name="city">مصر الجديدة</field>
+        <field name="country_id" ref="base.eg"/>
+        <field name="phone">+20 2 2267 4500</field>
+        <field name="email">info@ahmed-consult.com</field>
+        <field name="is_company" eval="True"/>
+    </record>
+
+    <record id="demo_partner_sub_piling" model="res.partner">
+        <field name="name">شركة النيل للأساسات العميقة</field>
+        <field name="company_type">company</field>
+        <field name="city">الجيزة</field>
+        <field name="country_id" ref="base.eg"/>
+        <field name="is_company" eval="True"/>
+    </record>
+
+    <record id="demo_partner_sub_finishing" model="res.partner">
+        <field name="name">مؤسسة الإتقان للتشطيبات</field>
+        <field name="company_type">company</field>
+        <field name="city">القاهرة</field>
+        <field name="country_id" ref="base.eg"/>
+        <field name="is_company" eval="True"/>
+    </record>
+
+    <record id="demo_partner_sub_electrical" model="res.partner">
+        <field name="name">المهندس محمد للأعمال الكهربائية</field>
+        <field name="company_type">company</field>
+        <field name="city">القاهرة الجديدة</field>
+        <field name="country_id" ref="base.eg"/>
+        <field name="is_company" eval="True"/>
+    </record>
+
+    <record id="demo_partner_supplier_steel" model="res.partner">
+        <field name="name">حديد عز - موزع معتمد</field>
+        <field name="company_type">company</field>
+        <field name="city">القاهرة</field>
+        <field name="country_id" ref="base.eg"/>
+        <field name="is_company" eval="True"/>
+    </record>
+
+    <record id="demo_partner_supplier_cement" model="res.partner">
+        <field name="name">شركة لافارج للأسمنت</field>
+        <field name="company_type">company</field>
+        <field name="city">السويس</field>
+        <field name="country_id" ref="base.eg"/>
+        <field name="is_company" eval="True"/>
+    </record>
+
+    <!-- ── Demo Products ── -->
+    <record id="demo_product_concrete_c30" model="product.product">
+        <field name="name">خرسانة مسلحة C30</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_cubic_meter"/>
+        <field name="list_price">2800.00</field>
+        <field name="standard_price">2400.00</field>
+    </record>
+
+    <record id="demo_product_steel_16mm" model="product.product">
+        <field name="name">حديد تسليح 16 مم</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="list_price">52.50</field>
+        <field name="standard_price">48.00</field>
+    </record>
+
+    <record id="demo_product_steel_12mm" model="product.product">
+        <field name="name">حديد تسليح 12 مم</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="list_price">51.00</field>
+        <field name="standard_price">47.50</field>
+    </record>
+
+    <record id="demo_product_brick_red" model="product.product">
+        <field name="name">طوب أحمر مصمت</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">3.50</field>
+        <field name="standard_price">3.00</field>
+    </record>
+
+    <record id="demo_product_cement" model="product.product">
+        <field name="name">أسمنت بورتلاندي عادي</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="list_price">2.80</field>
+        <field name="standard_price">2.40</field>
+    </record>
+
+    <record id="demo_product_sand" model="product.product">
+        <field name="name">رمل خشن</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_cubic_meter"/>
+        <field name="list_price">180.00</field>
+        <field name="standard_price">150.00</field>
+    </record>
+
+    <record id="demo_product_ceramic_floor" model="product.product">
+        <field name="name">سيراميك أرضيات ٦٠×٦٠</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+        <field name="list_price">320.00</field>
+        <field name="standard_price">280.00</field>
+    </record>
+
+    <record id="demo_product_paint" model="product.product">
+        <field name="name">دهان بلاستيك جوتن</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_kgm"/>
+        <field name="list_price">95.00</field>
+        <field name="standard_price">80.00</field>
+    </record>
+
+    <record id="demo_product_electrical_cable" model="product.product">
+        <field name="name">كابل كهرباء ٤×١٦ مم²</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+        <field name="list_price">210.00</field>
+        <field name="standard_price">185.00</field>
+    </record>
+
+    <record id="demo_product_pvc_pipe" model="product.product">
+        <field name="name">ماسورة PVC ٤ بوصة</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_meter"/>
+        <field name="list_price">65.00</field>
+        <field name="standard_price">55.00</field>
+    </record>
+
+    <record id="demo_product_aluminum_window" model="product.product">
+        <field name="name">شباك ألوميتال ١٢٠×١٥٠</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">4500.00</field>
+        <field name="standard_price">3800.00</field>
+    </record>
+
+    <record id="demo_product_wood_door" model="product.product">
+        <field name="name">باب خشب زان ١٠٠×٢٢٠</field>
+        <field name="type">consu</field>
+        <field name="uom_id" ref="uom.product_uom_unit"/>
+        <field name="list_price">6500.00</field>
+        <field name="standard_price">5500.00</field>
+    </record>
+
+    <!-- ── Additional Cost Codes ── -->
+    <record id="demo_cost_code_earthworks" model="construction.cost.code">
+        <field name="name">أعمال الحفر والأساسات</field>
+        <field name="code">EARTH-001</field>
+        <field name="cost_type">subcontractor</field>
+        <field name="parent_id" ref="ff_construction_base.cost_code_subcontractor"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="demo_cost_code_concrete_works" model="construction.cost.code">
+        <field name="name">أعمال الخرسانة المسلحة</field>
+        <field name="code">CONC-001</field>
+        <field name="cost_type">subcontractor</field>
+        <field name="parent_id" ref="ff_construction_base.cost_code_subcontractor"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="demo_cost_code_block_works" model="construction.cost.code">
+        <field name="name">أعمال المبانى</field>
+        <field name="code">BLOCK-001</field>
+        <field name="cost_type">material</field>
+        <field name="parent_id" ref="ff_construction_base.cost_code_materials"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="demo_cost_code_plaster_works" model="construction.cost.code">
+        <field name="name">أعمال المحارة</field>
+        <field name="code">PLAST-001</field>
+        <field name="cost_type">material</field>
+        <field name="parent_id" ref="ff_construction_base.cost_code_finishing"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="demo_cost_code_flooring" model="construction.cost.code">
+        <field name="name">أعمال الأرضيات</field>
+        <field name="code">FLOOR-001</field>
+        <field name="cost_type">material</field>
+        <field name="parent_id" ref="ff_construction_base.cost_code_finishing"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="demo_cost_code_painting" model="construction.cost.code">
+        <field name="name">أعمال الدهانات</field>
+        <field name="code">PAINT-001</field>
+        <field name="cost_type">material</field>
+        <field name="parent_id" ref="ff_construction_base.cost_code_finishing"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="demo_cost_code_electrical" model="construction.cost.code">
+        <field name="name">الأعمال الكهربائية</field>
+        <field name="code">ELEC-001</field>
+        <field name="cost_type">subcontractor</field>
+        <field name="parent_id" ref="ff_construction_base.cost_code_subcontractor"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="demo_cost_code_plumbing" model="construction.cost.code">
+        <field name="name">أعمال السباكة</field>
+        <field name="code">PLUMB-001</field>
+        <field name="cost_type">material</field>
+        <field name="parent_id" ref="ff_construction_base.cost_code_materials"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="demo_cost_code_aluminum" model="construction.cost.code">
+        <field name="name">أعمال الألوميتال والنجارة</field>
+        <field name="code">ALU-001</field>
+        <field name="cost_type">material</field>
+        <field name="parent_id" ref="ff_construction_base.cost_code_finishing"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- ── Analytic Account ── -->
+    <record id="demo_analytic_account" model="account.analytic.account">
+        <field name="name">عمارة سكنية - التجمع الخامس</field>
+        <field name="plan_id" ref="analytic.analytic_plan_projects"/>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- PROJECT: عمارة سكنية - التجمع الخامس                         -->
+    <!-- Residential Building - (Ground + 5 Repeated Floors)         -->
+    <!-- Contract: 18,500,000 EGP  |  Duration: 18 months            -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <record id="demo_project" model="project.project">
+        <field name="name">عمارة سكنية - التجمع الخامس - (أرضي + ٥ أدوار متكرر)</field>
+        <field name="is_construction_project" eval="True"/>
+        <field name="construction_project_code">CF-2026-001</field>
+        <field name="active" eval="True"/>
+        <field name="company_id" ref="base.main_company"/>
+
+        <!-- Project Parties -->
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="client_id" ref="demo_partner_client"/>
+        <field name="consultant_id" ref="demo_partner_consultant"/>
+
+        <!-- Contract Details -->
+        <field name="contract_value" eval="18500000.00"/>
+        <field name="contract_signing_date">2026-01-15</field>
+        <field name="site_handover_date">2026-02-01</field>
+        <field name="planned_start_date">2026-02-15</field>
+        <field name="planned_end_date">2027-08-15</field>
+        <field name="initial_delivery_date">2027-07-15</field>
+        <field name="final_delivery_date">2027-08-15</field>
+
+        <!-- Financial Settings -->
+        <field name="advance_payment_rate" eval="15.0"/>
+        <field name="retention_rate" eval="5.0"/>
+        <field name="performance_bond_rate" eval="10.0"/>
+        <field name="insurance_rate" eval="2.5"/>
+        <field name="warranty_period_months" eval="12"/>
+
+        <!-- Budget Control -->
+        <field name="budget_control_policy">warning_only</field>
+        <field name="budget_tolerance_percent" eval="10.0"/>
+
+        <!-- Construction State -->
+        <field name="construction_state">active</field>
+
+        <!-- Analytic Account -->
+        <field name="analytic_account_id" ref="demo_analytic_account"/>
+    </record>
+
+    <!-- ── Sites ── -->
+    <record id="demo_site_main" model="construction.site">
+        <field name="name">الموقع الرئيسي - قطعة ٤٢</field>
+        <field name="project_id" ref="demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="address">قطعة رقم ٤٢ - منطقة الخدمات - التجمع الخامس - القاهرة الجديدة</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="demo_site_yard" model="construction.site">
+        <field name="name">مخزن الموقع (الحوش)</field>
+        <field name="project_id" ref="demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="address">خلف العمارة - قطعة ٤٢</field>
+        <field name="active" eval="True"/>
+    </record>
+
+    <record id="demo_site_office" model="construction.site">
+        <field name="name">مكتب إدارة الموقع</field>
+        <field name="project_id" ref="demo_project"/>
+        <field name="company_id" ref="base.main_company"/>
+        <field name="address">وحدة إدارية مؤقتة - قطعة ٤٢</field>
+        <field name="active" eval="True"/>
+    </record>
+
+</odoo>

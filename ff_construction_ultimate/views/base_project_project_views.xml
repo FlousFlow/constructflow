@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Extend project.project form with Construction tab -->
+    <record id="view_project_project_form_inherit_construction" model="ir.ui.view">
+        <field name="name">project.project.form.construction</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[last()]" position="after">
+                <page string="Construction" name="construction"
+                      invisible="not is_construction_project">
+                    <group string="Construction Settings" col="4">
+                        <field name="is_construction_project"/>
+                        <field name="construction_project_code"/>
+                        <field name="construction_state"/>
+                        <field name="project_manager_id"/>
+                    </group>
+                    <group string="Contract &amp; Financial" col="4">
+                        <field name="contract_value" widget="monetary"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="client_id"/>
+                        <field name="retention_rate"/>
+                        <field name="advance_payment_rate"/>
+                    </group>
+                    <group string="Dates" col="4">
+                        <field name="planned_start_date"/>
+                        <field name="planned_end_date"/>
+                    </group>
+                    <group string="Budget Control" col="4">
+                        <field name="budget_control_policy"/>
+                        <field name="budget_tolerance_percent"/>
+                    </group>
+                    <group string="Sites" col="4">
+                    </group>
+                    <field name="analytic_account_id"
+                           required="is_construction_project"/>
+                    <field name="stock_location_id"/>
+                    <field name="site_ids" nolabel="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="location_id"/>
+                            <field name="responsible_user_id"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

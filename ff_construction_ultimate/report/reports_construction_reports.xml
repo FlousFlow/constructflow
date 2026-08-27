@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Project Cost Summary -->
+    <record id="action_project_cost_summary" model="ir.actions.act_window">
+        <field name="name">Project Cost Summary</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="ff_construction_ultimate.view_project_cost_summary_tree"/>
+        <field name="domain">[('is_construction_project', '=', True)]</field>
+        <field name="context">{'default_is_construction_project': True, 'form_view_ref': 'ff_construction_ultimate.view_project_construction_egypt_form'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new construction project
+            </p>
+        </field>
+    </record>
+
+    <!-- Overrun Alerts -->
+    <record id="action_overrun_alerts" model="ir.actions.act_window">
+        <field name="name">Overrun Alerts</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_project_overrun_tree"/>
+        <field name="domain">[('is_construction_project', '=', True), ('overrun_alert', '=', True)]</field>
+        <field name="context">{'default_is_construction_project': True, 'form_view_ref': 'ff_construction_ultimate.view_project_construction_egypt_form'}</field>
+    </record>
+
+    <!-- BOQ Overrun Lines -->
+    <record id="action_boq_overrun_lines" model="ir.actions.act_window">
+        <field name="name">BOQ Overrun Lines</field>
+        <field name="res_model">construction.boq.line</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_boq_overrun_tree"/>
+        <field name="domain">[('section', '=', False), ('remaining_budget', '&lt;', 0)]</field>
+    </record>
+
+    <!-- Materials Issued to Site -->
+    <record id="action_materials_issued_report" model="ir.actions.act_window">
+        <field name="name">Materials Issued to Site</field>
+        <field name="res_model">construction.material.issue.line</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_material_issue_report_tree"/>
+    </record>
+
+    <!-- Site Custody Report -->
+    <record id="action_custody_report" model="ir.actions.act_window">
+        <field name="name">Site Custody Report</field>
+        <field name="res_model">construction.site.custody</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_custody_report_tree"/>
+    </record>
+
+    <!-- Subcontractor Certificate Report -->
+    <record id="action_certificate_report" model="ir.actions.act_window">
+        <field name="name">Subcontractor Certificate Report</field>
+        <field name="res_model">construction.subcontract.certificate</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_certificate_report_tree"/>
+    </record>
+
+    <!-- Cost Code Analysis -->
+    <record id="action_cost_code_analysis" model="ir.actions.act_window">
+        <field name="name">Cost Code Analysis</field>
+        <field name="res_model">construction.boq.line</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_cost_code_analysis_tree"/>
+        <field name="domain">[('section', '=', False)]</field>
+        <field name="context">{'group_by': 'cost_code_id'}</field>
+    </record>
+
+</odoo>

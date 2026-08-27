@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- BOQ quick-access button on project form -->
+    <record id="view_egypt_form_boq_stat" model="ir.ui.view">
+        <field name="name">project.egypt.form.boq.stat</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button name="action_view_boq" type="object"
+                        class="oe_stat_button" icon="fa-list"
+                        string="BOQ"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Budget summary banner in Financial Data tab -->
+    <record id="view_egypt_form_budget_summary" model="ir.ui.view">
+        <field name="name">project.egypt.form.budget.summary</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="ff_construction_ultimate.view_project_construction_egypt_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='financial']//group[last()]" position="after">
+                <div role="status" class="alert alert-info">
+                    <field name="boq_budget_summary" nolabel="1"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- BOQ Totals in Financial Data tab -->
+    <record id="view_egypt_form_boq_totals" model="ir.ui.view">
+        <field name="name">project.egypt.form.boq.totals</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="ff_construction_ultimate.view_project_construction_egypt_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='financial']" position="inside">
+                <group string="BOQ Summary">
+                    <label for="total_boq_contract_amount" string="إجمالي المقايسة"/>
+                    <div>
+                        <field name="total_boq_contract_amount" widget="monetary" nolabel="1" class="oe_inline"/>
+                    </div>
+                    <label for="total_boq_estimated_cost" string="التكلفة التقديرية"/>
+                    <div>
+                        <field name="total_boq_estimated_cost" widget="monetary" nolabel="1" class="oe_inline"/>
+                    </div>
+                    <label for="expected_margin_amount" string="الهامش المتوقع"/>
+                    <div>
+                        <field name="expected_margin_amount" widget="monetary" nolabel="1" class="oe_inline"/>
+                    </div>
+                    <label for="expected_margin_percent" string="نسبة الهامش (%)"/>
+                    <div>
+                        <field name="expected_margin_percent" widget="percentage" nolabel="1" class="oe_inline"/>
+                    </div>
+                </group>
+                <group string="Costs, Progress &amp; P&amp;L">
+                    <label for="total_boq_actual_cost" string="التكلفة الفعلية"/>
+                    <div><field name="total_boq_actual_cost" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                    <label for="total_unallocated_cost" string="تكلفة مشروع غير موزعة"/>
+                    <div><field name="total_unallocated_cost" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                    <label for="total_project_actual_cost" string="إجمالي التكلفة الفعلية للمشروع"/>
+                    <div><field name="total_project_actual_cost" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                    <label for="boq_contract_variance" string="فرق العقد عن المقايسة"/>
+                    <div><field name="boq_contract_variance" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                    <label for="total_boq_committed_cost" string="إجمالي التكلفة الملتزم بها"/>
+                    <div><field name="total_boq_committed_cost" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                    <label for="total_boq_remaining_budget" string="الميزانية المتبقية"/>
+                    <div><field name="total_boq_remaining_budget" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                    <label for="completion_percent" string="نسبة الإتمام (%)"/>
+                    <div><field name="completion_percent" widget="percentage" nolabel="1" class="oe_inline"/></div>
+                    <label for="actual_profit_loss" string="الربح/الخسارة الفعلي"/>
+                    <div><field name="actual_profit_loss" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                    <label for="actual_margin_percent" string="نسبة الهامش الفعلي (%)"/>
+                    <div><field name="actual_margin_percent" widget="percentage" nolabel="1" class="oe_inline"/></div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

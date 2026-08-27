@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ==================== Stock Transfer Tree View ==================== -->
+    <record id="view_stock_picking_transfer_tree" model="ir.ui.view">
+        <field name="name">stock.picking.transfer.tree</field>
+        <field name="model">stock.picking</field>
+        <field name="priority" eval="20"/>
+        <field name="arch" type="xml">
+            <list string="Stock Transfers" decoration-info="state == 'assigned'"
+                  decoration-success="state == 'done'">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="location_id"/>
+                <field name="location_dest_id"/>
+                <field name="scheduled_date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ==================== Stock Transfer Form Extension ==================== -->
+    <record id="view_stock_picking_transfer_form" model="ir.ui.view">
+        <field name="name">stock.picking.transfer.form</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="priority" eval="20"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='picking_type_id']" position="after">
+                <field name="project_id"
+                       domain="[('is_construction_project', '=', True)]"/>
+                <field name="analytic_account_id" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ==================== Action Window ==================== -->
+    <record id="action_stock_transfer" model="ir.actions.act_window">
+        <field name="name">Stock Transfers</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('picking_type_id.code', '=', 'internal')]</field>
+        <field name="context">{'default_picking_type_code': 'internal'}</field>
+        <field name="search_view_id" ref="stock.view_picking_internal_search"/>
+    </record>
+
+    <!-- ==================== Menu Item ==================== -->
+              sequence="35"/>
+
+</odoo>

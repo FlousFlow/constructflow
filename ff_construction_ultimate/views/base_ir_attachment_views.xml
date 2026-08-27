@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_attachment_form_construction_document_type" model="ir.ui.view">
+        <field name="name">ir.attachment.form.construction.document.type</field>
+        <field name="model">ir.attachment</field>
+        <field name="inherit_id" ref="base.view_attachment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type']" position="after">
+                <field name="construction_document_type_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_attachment_tree_construction_document_type" model="ir.ui.view">
+        <field name="name">ir.attachment.list.construction.document.type</field>
+        <field name="model">ir.attachment</field>
+        <field name="inherit_id" ref="base.view_attachment_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type']" position="after">
+                <field name="construction_document_type_id" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

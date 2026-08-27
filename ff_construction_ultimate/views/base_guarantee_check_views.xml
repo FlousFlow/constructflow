@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Guarantee Check Tree View -->
+    <record id="view_construction_guarantee_check_tree" model="ir.ui.view">
+        <field name="name">construction.guarantee.check.tree</field>
+        <field name="model">construction.guarantee.check</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="state == 'expired'"
+                  decoration-success="state == 'returned'"
+                  decoration-warning="state == 'active'">
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="bank_name"/>
+                <field name="amount" widget="monetary"/>
+                <field name="date_issue"/>
+                <field name="date_expiry"/>
+                <field name="state"/>
+                <field name="company_id" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Guarantee Check Form View -->
+    <record id="view_construction_guarantee_check_form" model="ir.ui.view">
+        <field name="name">construction.guarantee.check.form</field>
+        <field name="model">construction.guarantee.check</field>
+        <field name="arch" type="xml">
+            <form string="Guarantee Check">
+                <header>
+                    <button name="action_activate" type="object"
+                            string="Activate" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_expire" type="object"
+                            string="Expire"
+                            invisible="state != 'active'"/>
+                    <button name="action_return" type="object"
+                            string="Return" class="btn-success"
+                            invisible="state not in ['active', 'expired']"/>
+                    <button name="action_cash" type="object"
+                            string="Cash"
+                            invisible="state not in ['active', 'expired']"/>
+                    <button name="action_cancel" type="object"
+                            string="Cancel"
+                            invisible="state in ['cashed', 'returned', 'cancelled']"/>
+                    <button name="action_reset_to_draft" type="object"
+                            string="Reset to Draft"
+                            invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,active,expired,returned,cashed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Check number..."/>
+                        </h1>
+                    </div>
+                    <group col="4">
+                        <field name="project_id" required="1"/>
+                        <field name="bank_name"/>
+                        <field name="amount" widget="monetary"/>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="date_issue"/>
+                        <field name="date_expiry"/>
+                        <field name="company_id" options="{'no_create': True}"/>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1" placeholder="Additional notes..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Guarantee Check Search View -->
+    <record id="view_construction_guarantee_check_search" model="ir.ui.view">
+        <field name="name">construction.guarantee.check.search</field>
+        <field name="model">construction.guarantee.check</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="bank_name"/>
+                <filter name="filter_draft" string="Draft"
+                        domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_active" string="Active"
+                        domain="[('state', '=', 'active')]"/>
+                <filter name="filter_expired" string="Expired"
+                        domain="[('state', '=', 'expired')]"/>
+                <filter name="filter_returned" string="Returned"
+                        domain="[('state', '=', 'returned')]"/>
+                <filter name="filter_cashed" string="Cashed"
+                        domain="[('state', '=', 'cashed')]"/>
+                <separator/>
+                <filter name="filter_active_or_expiring" string="Active or Expiring Soon"
+                        domain="[('state', 'in', ['active', 'draft'])]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Window Actions -->
+    <record id="action_construction_guarantee_check" model="ir.actions.act_window">
+        <field name="name">Guarantee Checks</field>
+        <field name="res_model">construction.guarantee.check</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

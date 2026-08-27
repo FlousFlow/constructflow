@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Remove the legacy duplicate print action from earlier releases. -->
+
+    <record id="paperformat_constructflow_a4" model="report.paperformat">
+        <field name="name">ConstructFlow A4</field>
+        <field name="format">A4</field>
+        <field name="margin_top">15</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">12</field>
+        <field name="margin_right">12</field>
+        <field name="header_line" eval="True"/>
+        <field name="header_spacing">10</field>
+        <field name="dpi">96</field>
+    </record>
+    <record id="action_report_project_cost_summary" model="ir.actions.report">
+        <field name="name">Project Cost Summary</field>
+        <field name="model">project.project</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ff_construction_ultimate.report_project_cost_summary</field>
+        <field name="report_file">ff_construction_ultimate.report_project_cost_summary</field>
+        <field name="paperformat_id" ref="paperformat_constructflow_a4"/>
+    </record>
+    <record id="action_report_overrun_alerts" model="ir.actions.report">
+        <field name="name">Overrun Alerts</field>
+        <field name="model">project.project</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ff_construction_ultimate.report_overrun_alerts</field>
+        <field name="report_file">ff_construction_ultimate.report_overrun_alerts</field>
+        <field name="paperformat_id" ref="paperformat_constructflow_a4"/>
+    </record>
+    <record id="action_report_boq_overrun_lines" model="ir.actions.report">
+        <field name="name">BOQ Overrun Lines</field>
+        <field name="model">construction.boq.line</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ff_construction_ultimate.report_boq_overrun_lines</field>
+        <field name="report_file">ff_construction_ultimate.report_boq_overrun_lines</field>
+        <field name="paperformat_id" ref="paperformat_constructflow_a4"/>
+    </record>
+    <record id="action_report_materials_issued" model="ir.actions.report">
+        <field name="name">Materials Issued to Site</field>
+        <field name="model">construction.material.issue.line</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ff_construction_ultimate.report_materials_issued</field>
+        <field name="report_file">ff_construction_ultimate.report_materials_issued</field>
+        <field name="paperformat_id" ref="paperformat_constructflow_a4"/>
+    </record>
+    <record id="action_report_site_custody" model="ir.actions.report">
+        <field name="name">Site Custody Report</field>
+        <field name="model">construction.site.custody</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ff_construction_ultimate.report_site_custody</field>
+        <field name="report_file">ff_construction_ultimate.report_site_custody</field>
+        <field name="paperformat_id" ref="paperformat_constructflow_a4"/>
+    </record>
+    <record id="action_report_subcontract_certificate" model="ir.actions.report">
+        <field name="name">Subcontractor Certificate Report</field>
+        <field name="model">construction.subcontract.certificate</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ff_construction_ultimate.report_subcontract_certificate</field>
+        <field name="report_file">ff_construction_ultimate.report_subcontract_certificate</field>
+        <field name="paperformat_id" ref="paperformat_constructflow_a4"/>
+    </record>
+    <record id="action_report_cost_code_analysis" model="ir.actions.report">
+        <field name="name">Cost Code Analysis</field>
+        <field name="model">construction.boq.line</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ff_construction_ultimate.report_cost_code_analysis</field>
+        <field name="report_file">ff_construction_ultimate.report_cost_code_analysis</field>
+        <field name="paperformat_id" ref="paperformat_constructflow_a4"/>
+    </record>
+
+
+    <template id="report_project_cost_summary">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout" t-lang="lang">
+                    <div class="page">
+                        <style>
+                            [dir="rtl"] .cf-th { text-align: right; }
+                            [dir="rtl"] .cf-td-end { text-align: left; }
+                            [dir="ltr"] .cf-td-end { text-align: right; }
+                            .cf-table { width: 100%; border-collapse: collapse; font-size: 10px; }
+                            .cf-table th { background-color: #4472C4; color: white; padding: 8px 5px; text-align: center; }
+                            .cf-table td { padding: 5px; border-bottom: 1px solid #ddd; }
+                            .danger td { background-color: #ffe0e0; }
+                            .success td { background-color: #e0ffe0; }
+                        </style>
+                        <h2 t-esc="_('Project Cost Summary')"/>
+                        <table class="cf-table">
+                            <thead><tr>
+                                <th t-esc="_('Project')"/>
+                                <th t-esc="_('State')"/>
+                                <th t-esc="_('Contract Amount')" class="cf-td-end"/>
+                                <th t-esc="_('Estimated Cost')" class="cf-td-end"/>
+                                <th t-esc="_('Actual Cost')" class="cf-td-end"/>
+                                <th t-esc="_('Committed')" class="cf-td-end"/>
+                                <th t-esc="_('Forecast Final')" class="cf-td-end"/>
+                                <th t-esc="_('Margin')" class="cf-td-end"/>
+                                <th t-esc="_('Margin %')" class="cf-td-end"/>
+                            </tr></thead>
+                            <tbody>
+                                <tr t-foreach="docs" t-as="p" t-att-class="'danger' if p.overrun_alert else 'success' if p.expected_final_margin &gt; 0 else ''">
+                                    <td><span t-field="p.name"/></td>
+                                    <td><span t-field="p.construction_state"/></td>
+                                    <td><span class="cf-td-end" t-field="p.total_subcontract_amount" t-options="{'widget': 'monetary', 'display_currency': p.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-field="p.total_subcontract_certified" t-options="{'widget': 'monetary', 'display_currency': p.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-field="p.total_subcontract_billed" t-options="{'widget': 'monetary', 'display_currency': p.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-field="p.total_subcontract_paid" t-options="{'widget': 'monetary', 'display_currency': p.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-field="p.forecast_final_cost" t-options="{'widget': 'monetary', 'display_currency': p.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-field="p.expected_final_margin" t-options="{'widget': 'monetary', 'display_currency': p.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-esc="'%.1f%%' % p.expected_final_margin_percent if p.expected_final_margin_percent else '—'"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+
+    <template id="report_overrun_alerts">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout" t-lang="lang">
+                    <div class="page">
+                        <style>
+                            [dir="rtl"] .cf-td-end { text-align: left; }
+                            [dir="ltr"] .cf-td-end { text-align: right; }
+                            .cf-table { width: 100%; border-collapse: collapse; font-size: 10px; }
+                            .cf-table th { background-color: #c0392b; color: white; padding: 8px 5px; text-align: center; }
+                            .cf-table td { padding: 5px; border-bottom: 1px solid #ddd; }
+                        </style>
+                        <h2 t-esc="_('Overrun Alerts')"/>
+                        <table class="cf-table">
+                            <thead><tr>
+                                <th t-esc="_('Project')"/>
+                                <th class="cf-td-end" t-esc="_('Estimated')"/>
+                                <th class="cf-td-end" t-esc="_('Actual')"/>
+                                <th class="cf-td-end" t-esc="_('Committed')"/>
+                                <th class="cf-td-end" t-esc="_('Total Used')"/>
+                                <th class="cf-td-end" t-esc="_('Over Budget')"/>
+                                <th class="cf-td-end" t-esc="_('Forecast')"/>
+                            </tr></thead>
+                            <tbody>
+                                <tr t-foreach="docs" t-as="p">
+                                    <t t-set="used" t-value="p.total_subcontract_certified"/>
+                                    <t t-set="over" t-value="used - p.total_subcontract_amount"/>
+                                    <td><span t-field="p.name"/></td>
+                                    <td><span class="cf-td-end" t-field="p.total_subcontract_amount" t-options="{'widget': 'monetary', 'display_currency': p.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-field="p.total_subcontract_certified" t-options="{'widget': 'monetary', 'display_currency': p.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-field="p.total_subcontract_billed" t-options="{'widget': 'monetary', 'display_currency': p.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-esc="used" t-options="{'widget': 'monetary', 'display_currency': p.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-esc="over" t-options="{'widget': 'monetary', 'display_currency': p.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-field="p.forecast_final_cost" t-options="{'widget': 'monetary', 'display_currency': p.currency_id}"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_boq_overrun_lines">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout" t-lang="lang">
+                    <div class="page">
+                        <style>
+                            [dir="rtl"] .cf-td-end { text-align: left; }
+                            [dir="ltr"] .cf-td-end { text-align: right; }
+                            .cf-table { width: 100%; border-collapse: collapse; font-size: 9px; }
+                            .cf-table th { background-color: #c0392b; color: white; padding: 7px 4px; text-align: center; }
+                            .cf-table td { padding: 4px; border-bottom: 1px solid #ddd; }
+                        </style>
+                        <h2 t-esc="_('BOQ Overrun Lines')"/>
+                        <table class="cf-table">
+                            <thead><tr>
+                                <th t-esc="_('Project')"/>
+                                <th t-esc="_('Code')"/>
+                                <th t-esc="_('Description')"/>
+                                <th class="cf-td-end" t-esc="_('Estimated')"/>
+                                <th class="cf-td-end" t-esc="_('Actual')"/>
+                                <th class="cf-td-end" t-esc="_('Committed')"/>
+                                <th class="cf-td-end" t-esc="_('Remaining')"/>
+                                <th class="cf-td-end" t-esc="_('Variance %')"/>
+                            </tr></thead>
+                            <tbody>
+                                <tr t-foreach="docs" t-as="line">
+                                    <td><span t-field="line.project_id.name"/></td>
+                                    <td><span t-field="line.item_code"/></td>
+                                    <td><span t-field="line.name"/></td>
+                                    <td><span class="cf-td-end" t-field="line.total_estimated_cost" t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-field="line.actual_total_cost" t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-field="line.committed_total_cost" t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-field="line.remaining_budget" t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-esc="'%.1f%%' % line.cost_variance_percent if line.cost_variance_percent else '—'"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_materials_issued">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout" t-lang="lang">
+                    <div class="page">
+                        <style>
+                            [dir="rtl"] .cf-td-end { text-align: left; }
+                            [dir="ltr"] .cf-td-end { text-align: right; }
+                            .cf-table { width: 100%; border-collapse: collapse; font-size: 9px; }
+                            .cf-table th { background-color: #2c3e50; color: white; padding: 7px 4px; text-align: center; }
+                            .cf-table td { padding: 4px; border-bottom: 1px solid #ddd; }
+                        </style>
+                        <h2 t-esc="_('Materials Issued to Site')"/>
+                        <table class="cf-table">
+                            <thead><tr>
+                                <th t-esc="_('Request')"/>
+                                <th t-esc="_('Project')"/>
+                                <th t-esc="_('Product')"/>
+                                <th t-esc="_('Description')"/>
+                                <th class="cf-td-end" t-esc="_('Req. Qty')"/>
+                                <th class="cf-td-end" t-esc="_('Appr. Qty')"/>
+                                <th class="cf-td-end" t-esc="_('Issued')"/>
+                                <th class="cf-td-end" t-esc="_('Returned')"/>
+                                <th class="cf-td-end" t-esc="_('Est. Cost')"/>
+                                <th t-esc="_('BOQ')"/>
+                                <th t-esc="_('Cost Code')"/>
+                                <th t-esc="_('Budget')"/>
+                            </tr></thead>
+                            <tbody>
+                                <tr t-foreach="docs" t-as="line">
+                                    <td><span t-field="line.request_id.name"/></td>
+                                    <td><span t-field="line.project_id.name"/></td>
+                                    <td><span t-field="line.product_id.display_name"/></td>
+                                    <td><span t-field="line.description"/></td>
+                                    <td><span class="cf-td-end" t-field="line.requested_qty"/></td>
+                                    <td><span class="cf-td-end" t-field="line.approved_qty"/></td>
+                                    <td><span class="cf-td-end" t-field="line.issued_qty"/></td>
+                                    <td><span class="cf-td-end" t-field="line.returned_qty"/></td>
+                                    <td><span class="cf-td-end" t-field="line.estimated_total_cost" t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/></td>
+                                    <td><span t-field="line.boq_line_id.item_code"/></td>
+                                    <td><span t-field="line.cost_code_id.name"/></td>
+                                    <td><span t-field="line.budget_status"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_site_custody">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout" t-lang="lang">
+                    <div class="page">
+                        <style>
+                            [dir="rtl"] .cf-td-end { text-align: left; }
+                            [dir="ltr"] .cf-td-end { text-align: right; }
+                            .cf-table { width: 100%; border-collapse: collapse; font-size: 10px; }
+                            .cf-table th { background-color: #2c3e50; color: white; padding: 8px 5px; text-align: center; }
+                            .cf-table td { padding: 5px; border-bottom: 1px solid #ddd; }
+                            .danger td { background-color: #ffe0e0; }
+                            .success td { background-color: #e0ffe0; }
+                        </style>
+                        <h2 t-esc="_('Site Custody Report')"/>
+                        <table class="cf-table">
+                            <thead><tr>
+                                <th t-esc="_('Reference')"/>
+                                <th t-esc="_('Project')"/>
+                                <th t-esc="_('Responsible')"/>
+                                <th class="cf-td-end" t-esc="_('Requested')"/>
+                                <th class="cf-td-end" t-esc="_('Approved')"/>
+                                <th class="cf-td-end" t-esc="_('Paid')"/>
+                                <th class="cf-td-end" t-esc="_('Settled')"/>
+                                <th class="cf-td-end" t-esc="_('Remaining')"/>
+                                <th t-esc="_('Due Date')"/>
+                                <th t-esc="_('State')"/>
+                            </tr></thead>
+                            <tbody>
+                                <tr t-foreach="docs" t-as="c" t-att-class="'danger' if c.state == 'overdue' else 'success' if c.state == 'settled' else ''">
+                                    <td><span t-field="c.name"/></td>
+                                    <td><span t-field="c.project_id.name"/></td>
+                                    <td><span t-field="c.partner_id.display_name"/></td>
+                                    <td><span class="cf-td-end" t-field="c.requested_amount" t-options="{'widget': 'monetary', 'display_currency': c.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-field="c.approved_amount" t-options="{'widget': 'monetary', 'display_currency': c.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-field="c.paid_amount" t-options="{'widget': 'monetary', 'display_currency': c.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-field="c.settled_amount" t-options="{'widget': 'monetary', 'display_currency': c.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-field="c.remaining_amount" t-options="{'widget': 'monetary', 'display_currency': c.currency_id}"/></td>
+                                    <td><t t-if="c.date_due"><span t-field="c.date_due" t-options="{'widget': 'date'}"/></t></td>
+                                    <td><span t-field="c.state"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_subcontract_certificate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout" t-lang="lang">
+                    <div class="page">
+                        <style>
+                            [dir="rtl"] .cf-td-end { text-align: left; }
+                            [dir="ltr"] .cf-td-end { text-align: right; }
+                            .cf-table { width: 100%; border-collapse: collapse; font-size: 10px; }
+                            .cf-table th { background-color: #2c3e50; color: white; padding: 8px 5px; text-align: center; }
+                            .cf-table td { padding: 5px; border-bottom: 1px solid #ddd; }
+                        </style>
+                        <h2 t-esc="_('Subcontractor Certificate Report')"/>
+                        <table class="cf-table">
+                            <thead><tr>
+                                <th t-esc="_('Reference')"/>
+                                <th t-esc="_('Subcontract')"/>
+                                <th t-esc="_('Subcontractor')"/>
+                                <th t-esc="_('Date')"/>
+                                <th class="cf-td-end" t-esc="_('Gross')"/>
+                                <th class="cf-td-end" t-esc="_('Retention')"/>
+                                <th class="cf-td-end" t-esc="_('Adv. Deduction')"/>
+                                <th class="cf-td-end" t-esc="_('Net Amount')"/>
+                                <th t-esc="_('State')"/>
+                            </tr></thead>
+                            <tbody>
+                                <tr t-foreach="docs" t-as="cert">
+                                    <td><span t-field="cert.name"/></td>
+                                    <td><span t-field="cert.subcontract_id.name"/></td>
+                                    <td><span t-field="cert.subcontractor_id.display_name"/></td>
+                                    <td><span t-field="cert.date" t-options="{'widget': 'date'}"/></td>
+                                    <td><span class="cf-td-end" t-field="cert.gross_amount" t-options="{'widget': 'monetary', 'display_currency': cert.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-field="cert.retention_amount" t-options="{'widget': 'monetary', 'display_currency': cert.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-field="cert.advance_deduction_amount" t-options="{'widget': 'monetary', 'display_currency': cert.currency_id}"/></td>
+                                    <td><span class="cf-td-end" t-field="cert.net_amount" t-options="{'widget': 'monetary', 'display_currency': cert.currency_id}"/></td>
+                                    <td><span t-field="cert.state"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_cost_code_analysis">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout" t-lang="lang">
+                    <div class="page">
+                        <style>
+                            [dir="rtl"] .cf-td-end { text-align: left; }
+                            [dir="ltr"] .cf-td-end { text-align: right; }
+                            .cf-table { width: 100%; border-collapse: collapse; font-size: 9px; }
+                            .cf-table th { background-color: #2c3e50; color: white; padding: 7px 4px; text-align: center; }
+                            .cf-table td { padding: 4px; border-bottom: 1px solid #ddd; }
+                            .cc-header td { background-color: #e8ecf0; font-weight: bold; font-size: 10px; }
+                            .cc-total td { font-weight: bold; border-top: 1px solid #999; }
+                        </style>
+                        <h2 t-esc="_('Cost Code Analysis')"/>
+                        <table class="cf-table">
+                            <thead><tr>
+                                <th t-esc="_('Project')"/>
+                                <th t-esc="_('Cost Code')"/>
+                                <th t-esc="_('Item')"/>
+                                <th class="cf-td-end" t-esc="_('Estimated')"/>
+                                <th class="cf-td-end" t-esc="_('Actual')"/>
+                                <th class="cf-td-end" t-esc="_('Committed')"/>
+                                <th class="cf-td-end" t-esc="_('Remaining')"/>
+                            </tr></thead>
+                            <tbody>
+                                <t t-foreach="grouped_lines" t-as="group">
+                                    <tr class="cc-header">
+                                        <td colspan="7"><span t-esc="group['cost_code'].name if group['cost_code'] else _('No Cost Code')"/></td>
+                                    </tr>
+                                    <tr t-foreach="group['lines']" t-as="line">
+                                        <td><span t-field="line.project_id.name"/></td>
+                                        <td><span t-field="line.cost_code_id.name"/></td>
+                                        <td><span t-field="line.name"/></td>
+                                        <td><span class="cf-td-end" t-field="line.total_estimated_cost" t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/></td>
+                                        <td><span class="cf-td-end" t-field="line.actual_total_cost" t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/></td>
+                                        <td><span class="cf-td-end" t-field="line.committed_total_cost" t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/></td>
+                                        <td><span class="cf-td-end" t-field="line.remaining_budget" t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/></td>
+                                    </tr>
+                                    <tr class="cc-total">
+                                        <td colspan="3"><t t-esc="_('Total')"/>: <t t-esc="group['cost_code'].name if group['cost_code'] else _('No Cost Code')"/></td>
+                                        <td><span class="cf-td-end" t-esc="group['total_estimated']" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></td>
+                                        <td><span class="cf-td-end" t-esc="group['total_actual']" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></td>
+                                        <td><span class="cf-td-end" t-esc="group['total_committed']" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></td>
+                                        <td><span class="cf-td-end" t-esc="group['total_remaining']" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

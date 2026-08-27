@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+    <!-- ============================================================ -->
+    <!-- DEMO: Material Requests for Egyptian Residential Project      -->
+    <!-- Load order: 3rd (depends on ff_construction_boq_guard)       -->
+    <!-- ============================================================ -->
+
+    <!-- MR-001: Steel Reinforcement - Approved -->
+    <record id="demo_material_request_1" model="construction.material.request">
+        <field name="name">طلب مواد رقم MR-2026-001</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="site_id" ref="ff_construction_base.demo_site_main"/>
+        <field name="source_location_id" ref="stock.stock_location_stock"/>
+        <field name="destination_location_id" ref="stock.stock_location_stock"/>
+        <field name="date_request">2026-03-01</field>
+        <field name="date_required">2026-03-10</field>
+        <field name="state">approved</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="demo_mr_line_1_1" model="construction.material.request.line">
+        <field name="request_id" ref="demo_material_request_1"/>
+        <field name="sequence" eval="10"/>
+        <field name="product_id" ref="ff_construction_base.demo_product_steel_16mm"/>
+        <field name="description">حديد تسليح 16 مم للأساسات</field>
+        <field name="requested_qty" eval="12000.00"/>
+        <field name="approved_qty" eval="12000.00"/>
+        <field name="estimated_unit_cost" eval="48.00"/>
+        <field name="boq_line_id" ref="ff_construction_boq_guard.demo_boq_006"/>
+        <field name="cost_code_id" ref="ff_construction_base.cost_code_steel"/>
+    </record>
+
+    <record id="demo_mr_line_1_2" model="construction.material.request.line">
+        <field name="request_id" ref="demo_material_request_1"/>
+        <field name="sequence" eval="20"/>
+        <field name="product_id" ref="ff_construction_base.demo_product_steel_12mm"/>
+        <field name="description">حديد تسليح 12 مم للأعمدة</field>
+        <field name="requested_qty" eval="8000.00"/>
+        <field name="approved_qty" eval="8000.00"/>
+        <field name="estimated_unit_cost" eval="47.50"/>
+        <field name="boq_line_id" ref="ff_construction_boq_guard.demo_boq_007"/>
+        <field name="cost_code_id" ref="ff_construction_base.cost_code_steel"/>
+    </record>
+
+    <!-- MR-002: Plaster Materials - Submitted -->
+    <record id="demo_material_request_2" model="construction.material.request">
+        <field name="name">طلب مواد رقم MR-2026-002</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="site_id" ref="ff_construction_base.demo_site_main"/>
+        <field name="source_location_id" ref="stock.stock_location_stock"/>
+        <field name="destination_location_id" ref="stock.stock_location_stock"/>
+        <field name="date_request">2026-03-15</field>
+        <field name="date_required">2026-03-25</field>
+        <field name="state">submitted</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="demo_mr_line_2_1" model="construction.material.request.line">
+        <field name="request_id" ref="demo_material_request_2"/>
+        <field name="sequence" eval="10"/>
+        <field name="product_id" ref="ff_construction_base.demo_product_cement"/>
+        <field name="description">أسمنت بورتلاندي لأعمال المحارة</field>
+        <field name="requested_qty" eval="25000.00"/>
+        <field name="estimated_unit_cost" eval="2.40"/>
+        <field name="boq_line_id" ref="ff_construction_boq_guard.demo_boq_010"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_plaster_works"/>
+    </record>
+
+    <record id="demo_mr_line_2_2" model="construction.material.request.line">
+        <field name="request_id" ref="demo_material_request_2"/>
+        <field name="sequence" eval="20"/>
+        <field name="product_id" ref="ff_construction_base.demo_product_sand"/>
+        <field name="description">رمل خشن للمحارة</field>
+        <field name="requested_qty" eval="120.00"/>
+        <field name="estimated_unit_cost" eval="150.00"/>
+        <field name="boq_line_id" ref="ff_construction_boq_guard.demo_boq_010"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_plaster_works"/>
+    </record>
+
+    <!-- MR-003: Brick Masonry - Draft -->
+    <record id="demo_material_request_3" model="construction.material.request">
+        <field name="name">طلب مواد رقم MR-2026-003</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="site_id" ref="ff_construction_base.demo_site_main"/>
+        <field name="source_location_id" ref="stock.stock_location_stock"/>
+        <field name="destination_location_id" ref="stock.stock_location_stock"/>
+        <field name="date_request">2026-04-01</field>
+        <field name="date_required">2026-04-15</field>
+        <field name="state">draft</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="demo_mr_line_3_1" model="construction.material.request.line">
+        <field name="request_id" ref="demo_material_request_3"/>
+        <field name="sequence" eval="10"/>
+        <field name="product_id" ref="ff_construction_base.demo_product_brick_red"/>
+        <field name="description">طوب أحمر مصمت لمباني 25 سم</field>
+        <field name="requested_qty" eval="55000.00"/>
+        <field name="estimated_unit_cost" eval="3.00"/>
+        <field name="boq_line_id" ref="ff_construction_boq_guard.demo_boq_008"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_block_works"/>
+    </record>
+
+    <!-- MR-004: Finishing Materials - Approved -->
+    <record id="demo_material_request_4" model="construction.material.request">
+        <field name="name">طلب مواد رقم MR-2026-004</field>
+        <field name="project_id" ref="ff_construction_base.demo_project"/>
+        <field name="site_id" ref="ff_construction_base.demo_site_yard"/>
+        <field name="source_location_id" ref="stock.stock_location_stock"/>
+        <field name="destination_location_id" ref="stock.stock_location_stock"/>
+        <field name="date_request">2026-05-01</field>
+        <field name="date_required">2026-05-20</field>
+        <field name="state">approved</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>
+
+    <record id="demo_mr_line_4_1" model="construction.material.request.line">
+        <field name="request_id" ref="demo_material_request_4"/>
+        <field name="sequence" eval="10"/>
+        <field name="product_id" ref="ff_construction_base.demo_product_ceramic_floor"/>
+        <field name="description">سيراميك أرضيات 60×60</field>
+        <field name="requested_qty" eval="3400.00"/>
+        <field name="approved_qty" eval="3400.00"/>
+        <field name="estimated_unit_cost" eval="280.00"/>
+        <field name="boq_line_id" ref="ff_construction_boq_guard.demo_boq_012"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_flooring"/>
+    </record>
+
+    <record id="demo_mr_line_4_2" model="construction.material.request.line">
+        <field name="request_id" ref="demo_material_request_4"/>
+        <field name="sequence" eval="20"/>
+        <field name="product_id" ref="ff_construction_base.demo_product_paint"/>
+        <field name="description">دهان بلاستيك جوتن</field>
+        <field name="requested_qty" eval="1800.00"/>
+        <field name="approved_qty" eval="1800.00"/>
+        <field name="estimated_unit_cost" eval="80.00"/>
+        <field name="boq_line_id" ref="ff_construction_boq_guard.demo_boq_014"/>
+        <field name="cost_code_id" ref="ff_construction_base.demo_cost_code_painting"/>
+    </record>
+
+    </data>
+</odoo>

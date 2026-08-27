@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- BOQ Line Tree View with color coding -->
+    <record id="view_construction_boq_line_tree" model="ir.ui.view">
+        <field name="name">construction.boq.line.tree</field>
+        <field name="model">construction.boq.line</field>
+        <field name="arch" type="xml">
+            <list decoration-success="remaining_budget &gt; 0 and actual_total_cost + committed_total_cost == 0"
+                  decoration-warning="actual_total_cost + committed_total_cost &gt; total_estimated_cost * 0.85 and remaining_budget &gt;= 0"
+                  decoration-danger="remaining_budget &lt; 0">
+                <field name="sequence" widget="handle" optional="hide"/>
+                <field name="section" optional="hide"/>
+                <field name="item_code"/>
+                <field name="name"/>
+                <field name="billing_route" optional="show"/>
+                <field name="uom_id" optional="hide" class="o_hide_on_mobile"/>
+                <field name="quantity_contract" optional="hide" class="o_hide_on_mobile"/>
+                <field name="total_contract_amount" optional="hide" class="o_hide_on_mobile"/>
+                <field name="total_estimated_cost"/>
+                <field name="actual_total_cost"/>
+                <field name="committed_total_cost"/>
+                <field name="remaining_budget"/>
+                <field name="cost_variance_percent" widget="percentage"/>
+                <field name="target_margin_percent" widget="percentage" optional="hide" class="o_hide_on_mobile"/>
+                <field name="state"/>
+                <field name="project_id" optional="hide" class="o_hide_on_mobile"/>
+                <field name="company_id" optional="hide" class="o_hide_on_mobile"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- BOQ Line Form View -->
+    <record id="view_construction_boq_line_form" model="ir.ui.view">
+        <field name="name">construction.boq.line.form</field>
+        <field name="model">construction.boq.line</field>
+        <field name="arch" type="xml">
+            <form string="BOQ Line">
+                <header>
+                    <button name="action_approve" type="object"
+                            string="Approve" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_lock" type="object"
+                            string="Lock"
+                            invisible="state not in ['draft', 'approved']"/>
+                    <button name="action_close" type="object"
+                            string="Close"
+                            invisible="state == 'closed'"/>
+                    <button name="action_reset_to_draft" type="object"
+                            string="Reset to Draft"
+                            invisible="state != 'approved'"/>
+                    <button name="action_refresh_costs" type="object"
+                            string="🔄 Refresh Costs"
+                            help="Recalculate actual, committed, and revenue figures from accounting entries."/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,approved,locked,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="BOQ Item Description..."
+                                   class="o_field_text_title"/>
+                        </h1>
+                    </div>
+                    <group col="1">
+                        <label for="item_code"/>
+                        <div><field name="item_code" nolabel="1" class="oe_inline"
+                                      placeholder="e.g. 01 or A01"/></div>
+                        <label for="item_code_template_id" string="Copy from Code"/>
+                        <div><field name="item_code_template_id" nolabel="1" class="oe_inline"
+                                      placeholder="Search existing codes to auto-fill..."
+                                      options="{'no_create': True, 'no_open': True}"
+                                      can_create="false"/></div>
+                        <label for="section"/>
+                        <div><field name="section" nolabel="1" class="oe_inline"/></div>
+                        <label for="cost_code_id"/>
+                        <div><field name="cost_code_id" nolabel="1" class="oe_inline"/></div>
+                        <label for="name" string="Description"/>
+                        <div><field name="name" required="1" nolabel="1" class="oe_inline"/></div>
+                        <label for="company_id"/>
+                        <div><field name="company_id" options="{'no_create': True}" nolabel="1" class="oe_inline"/></div>
+                        <label for="project_id"/>
+                        <div><field name="project_id" nolabel="1" class="oe_inline"/></div>
+                        <label for="product_id"/>
+                        <div><field name="product_id" nolabel="1" class="oe_inline"/></div>
+                        <label for="billing_route"/>
+                        <div><field name="billing_route" nolabel="1" class="oe_inline"/></div>
+                        <label for="parent_id"/>
+                        <div><field name="parent_id" nolabel="1" class="oe_inline"/></div>
+                        <label for="sequence"/>
+                        <div><field name="sequence" nolabel="1" class="oe_inline"/></div>
+                    </group>
+                    <notebook>
+                        <page string="Quantities &amp; Prices">
+                            <separator string="Quantities (Project Level)"/>
+                            <group col="1">
+                                <label for="uom_id"/>
+                                <div><field name="uom_id" nolabel="1" class="oe_inline"/></div>
+                                <label for="quantity_contract" string="Total Qty (Full Project)"/>
+                                <div><field name="quantity_contract" nolabel="1" class="oe_inline"/></div>
+                                <label for="quantity_revised" string="Revised Qty (Variations)"/>
+                                <div><field name="quantity_revised" nolabel="1" class="oe_inline"/></div>
+                                <label for="quantity_done"/>
+                                <div><field name="quantity_done" nolabel="1" class="oe_inline"/></div>
+                                <label for="unit_sale_price" string="Unit Price (Budget)"/>
+                                <div><field name="unit_sale_price" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                                <label for="unit_estimated_cost" string="Unit Cost (Estimate)"/>
+                                <div><field name="unit_estimated_cost" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                            </group>
+                            <separator string="Computed Totals"/>
+                            <group col="1">
+                                <field name="currency_id" invisible="1"/>
+                                <label for="total_contract_amount"/>
+                                <div><field name="total_contract_amount" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                                <label for="total_estimated_cost"/>
+                                <div><field name="total_estimated_cost" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                                <label for="target_margin_amount"/>
+                                <div><field name="target_margin_amount" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                                <label for="target_margin_percent"/>
+                                <div><field name="target_margin_percent" widget="percentage" nolabel="1" class="oe_inline"/></div>
+                            </group>
+                        </page>
+                        <page string="Costs">
+                            <separator string="Actual Costs"/>
+                            <group col="1">
+                                <label for="actual_material_cost"/>
+                                <div><field name="actual_material_cost" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                                <label for="actual_subcontractor_cost"/>
+                                <div><field name="actual_subcontractor_cost" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                                <label for="actual_labor_cost"/>
+                                <div><field name="actual_labor_cost" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                                <label for="actual_equipment_cost"/>
+                                <div><field name="actual_equipment_cost" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                                <label for="actual_site_expense_cost"/>
+                                <div><field name="actual_site_expense_cost" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                                <label for="actual_overhead_cost"/>
+                                <div><field name="actual_overhead_cost" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                                <label for="actual_total_cost" string="Total Actual Cost"/>
+                                <div><field name="actual_total_cost" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                            </group>
+                            <separator string="Committed Costs"/>
+                            <group col="1">
+                                <label for="committed_purchase_cost"/>
+                                <div><field name="committed_purchase_cost" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                                <label for="committed_subcontractor_cost"/>
+                                <div><field name="committed_subcontractor_cost" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                                <label for="committed_total_cost"/>
+                                <div><field name="committed_total_cost" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                            </group>
+                        </page>
+                        <page string="Budget Analysis">
+                            <group col="1">
+                                <label for="remaining_budget"/>
+                                <div><field name="remaining_budget" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                                <label for="cost_variance_amount"/>
+                                <div><field name="cost_variance_amount" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                                <label for="cost_variance_percent"/>
+                                <div><field name="cost_variance_percent" widget="percentage" nolabel="1" class="oe_inline"/></div>
+                                <label for="progress_percent"/>
+                                <div><field name="progress_percent" widget="percentage" nolabel="1" class="oe_inline"/></div>
+                            </group>
+                        </page>
+                        <page string="Revenue">
+                            <group col="1">
+                                <label for="revenue_recognized"/>
+                                <div><field name="revenue_recognized" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                                <label for="invoiced_amount"/>
+                                <div><field name="invoiced_amount" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                                <label for="collected_amount"/>
+                                <div><field name="collected_amount" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                            </group>
+                            <separator string="POC Revenue Recognition"/>
+                            <group col="1">
+                                <label for="poc_earned_revenue"/>
+                                <div><field name="poc_earned_revenue" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                                <label for="over_billed_amount"/>
+                                <div><field name="over_billed_amount" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                                <label for="under_billed_amount"/>
+                                <div><field name="under_billed_amount" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                            </group>
+                        </page>
+                        <page string="Certificates">
+                            <group string="Certified Totals">
+                                <label for="certified_qty"/>
+                                <div><field name="certified_qty" nolabel="1" class="oe_inline"/></div>
+                                <label for="certified_amount"/>
+                                <div><field name="certified_amount" widget="monetary" nolabel="1" class="oe_inline"/></div>
+                            </group>
+                            <field name="certificate_line_ids" nolabel="1">
+                                <list string="Certificate Lines" editable="bottom">
+                                    <field name="certificate_id"/>
+                                    <field name="description"/>
+                                    <field name="current_qty"/>
+                                    <field name="unit_price"/>
+                                    <field name="current_amount" sum="Total"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="description" nolabel="1"
+                                   placeholder="Detailed description..."/>
+                            <field name="notes" nolabel="1"
+                                   placeholder="Internal notes..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- BOQ Line Search View -->
+    <record id="view_construction_boq_line_search" model="ir.ui.view">
+        <field name="name">construction.boq.line.search</field>
+        <field name="model">construction.boq.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="item_code"/>
+                <field name="cost_code_id"/>
+                <field name="project_id"/>
+                <filter name="filter_draft" string="Draft"
+                        domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_approved" string="Approved"
+                        domain="[('state', '=', 'approved')]"/>
+                <filter name="filter_over_budget" string="Over Budget"
+                        domain="[('remaining_budget', '&lt;', 0)]"/>
+                <filter name="filter_items_only" string="Items Only"
+                        domain="[('section', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- BOQ Line Action -->
+    <record id="action_construction_boq_line" model="ir.actions.act_window">
+        <field name="name">BOQ Lines</field>
+        <field name="res_model">construction.boq.line</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_construction_boq_line_search"/>
+        <field name="context">{'default_section': False}</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_construction_custody_settings_form" model="ir.ui.view">
+        <field name="name">res.config.settings.custody.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="99"/>
+        <field name="arch" type="xml">
+            <form string="Custody Accounting Settings" class="oe_form_configuration">
+                <header>
+                    <h2>Custody Accounting Settings</h2>
+                </header>
+                <div class="o_setting_box" id="custody_accounting_settings"
+                     title="Accounting Settings for Site Custody Operations">
+                    <div class="o_setting_left_pane">
+                        <field name="custody_advance_account_id" invisible="1"/>
+                    </div>
+                    <div class="o_setting_right_pane">
+                        <label for="custody_advance_account_id" string="Site Custody Account"/>
+                        <div class="text-muted">
+                            Default account for site custody — debited when custody is issued to engineer.
+                        </div>
+                        <div class="content-group mt-3">
+                            <div class="row form-field">
+                                <label for="custody_advance_account_id" class="col-form-label col-12 col-md-3"
+                                       string="Default Custody Account"/>
+                                <div class="col-12 col-md-9">
+                                    <field name="custody_advance_account_id"
+                                           placeholder="Employee Advances / Custody"
+                                           options="{'no_create': True, 'no_open': True}"/>
+                                </div>
+                            </div>
+                            <div class="row form-field mt-2">
+                                <label for="custody_payment_journal_id" class="col-form-label col-12 col-md-3"
+                                       string="Default Payment Journal"/>
+                                <div class="col-12 col-md-9">
+                                    <field name="custody_payment_journal_id"
+                                           placeholder="Cash / Bank"
+                                           options="{'no_create': True, 'no_open': True}"/>
+                                </div>
+                            </div>
+                            <div class="row form-field mt-2">
+                                <label for="construction_progress_income_account_id" class="col-form-label col-12 col-md-3"/>
+                                <div class="col-12 col-md-9">
+                                    <field name="construction_progress_income_account_id" options="{'no_create': True}"/>
+                                </div>
+                            </div>
+                            <div class="row form-field mt-2">
+                                <label for="construction_subcontract_expense_account_id" class="col-form-label col-12 col-md-3"/>
+                                <div class="col-12 col-md-9">
+                                    <field name="construction_subcontract_expense_account_id" options="{'no_create': True}"/>
+                                </div>
+                            </div>
+                            <div class="row form-field mt-2">
+                                <label for="construction_project_expense_account_id" class="col-form-label col-12 col-md-3"/>
+                                <div class="col-12 col-md-9">
+                                    <field name="construction_project_expense_account_id" options="{'no_create': True}"/>
+                                </div>
+                            </div>
+                            <div class="row form-field mt-2">
+                                <label for="construction_client_retention_account_id" class="col-form-label col-12 col-md-3"/>
+                                <div class="col-12 col-md-9">
+                                    <field name="construction_client_retention_account_id" options="{'no_create': True}"/>
+                                </div>
+                            </div>
+                            <div class="row form-field mt-2">
+                                <label for="construction_client_advance_account_id" class="col-form-label col-12 col-md-3"/>
+                                <div class="col-12 col-md-9">
+                                    <field name="construction_client_advance_account_id" options="{'no_create': True}"/>
+                                </div>
+                            </div>
+                            <div class="row form-field mt-2">
+                                <label for="construction_client_deduction_account_id" class="col-form-label col-12 col-md-3"/>
+                                <div class="col-12 col-md-9">
+                                    <field name="construction_client_deduction_account_id" options="{'no_create': True}"/>
+                                </div>
+                            </div>
+                            <div class="row form-field mt-2">
+                                <label for="construction_subcontract_retention_account_id" class="col-form-label col-12 col-md-3"/>
+                                <div class="col-12 col-md-9">
+                                    <field name="construction_subcontract_retention_account_id" options="{'no_create': True}"/>
+                                </div>
+                            </div>
+                            <div class="row form-field mt-2">
+                                <label for="construction_subcontract_advance_account_id" class="col-form-label col-12 col-md-3"/>
+                                <div class="col-12 col-md-9">
+                                    <field name="construction_subcontract_advance_account_id" options="{'no_create': True}"/>
+                                </div>
+                            </div>
+                            <div class="row form-field mt-2">
+                                <label for="construction_subcontract_wht_payable_account_id" class="col-form-label col-12 col-md-3"
+                                       string="Subcontract WHT Payable Account"/>
+                                <div class="col-12 col-md-9">
+                                    <field name="construction_subcontract_wht_payable_account_id"
+                                           placeholder="خصم من المنبع payable account"
+                                           options="{'no_create': True}"/>
+                                </div>
+                            </div>
+                            <div class="row form-field mt-2">
+                                <label for="construction_subcontract_tax_payable_account_id" class="col-form-label col-12 col-md-3"
+                                       string="Subcontract Tax Payable Account"/>
+                                <div class="col-12 col-md-9">
+                                    <field name="construction_subcontract_tax_payable_account_id"
+                                           placeholder="Input VAT payable account"
+                                           options="{'no_create': True}"/>
+                                </div>
+                            </div>
+                            <div class="row form-field mt-2">
+                                <label for="construction_default_sale_tax_id" class="col-form-label col-12 col-md-3"
+                                       string="Default Sale VAT"/>
+                                <div class="col-12 col-md-9">
+                                    <field name="construction_default_sale_tax_id"
+                                           placeholder="Egyptian VAT 14% (sale)"
+                                           options="{'no_create': True, 'no_open': True}"/>
+                                </div>
+                            </div>
+                            <div class="row form-field mt-2">
+                                <label for="construction_default_purchase_tax_id" class="col-form-label col-12 col-md-3"
+                                       string="Default Purchase VAT"/>
+                                <div class="col-12 col-md-9">
+                                    <field name="construction_default_purchase_tax_id"
+                                           placeholder="Egyptian VAT 14% (purchase)"
+                                           options="{'no_create': True, 'no_open': True}"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_custody_settings" model="ir.actions.act_window">
+        <field name="name">Custody Accounting</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_construction_custody_settings_form"/>
+    </record>
+
+
+</odoo>

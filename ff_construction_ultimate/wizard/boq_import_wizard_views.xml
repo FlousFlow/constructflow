@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_boq_import_wizard_form" model="ir.ui.view">
+        <field name="name">construction.boq.import.wizard.form</field>
+        <field name="model">construction.boq.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import BOQ from Excel">
+                <group col="2">
+                    <field name="project_id" required="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="file" required="1"/>
+                    <field name="file_name" invisible="1"/>
+                    <field name="allow_create_cost_codes"/>
+                    <field name="allow_duplicate_items"/>
+                </group>
+                <separator string="Expected Excel Columns"/>
+                <p class="text-muted">
+                    item_code | description | uom | quantity | unit_sale_price |
+                    unit_estimated_cost | cost_code | section
+                </p>
+                <p class="text-muted">
+                    section column: set to "yes" or "true" for grouping headers.
+                </p>
+                <separator string="Results"
+                           invisible="result_summary == False"/>
+                <field name="result_summary" nolabel="1"
+                       invisible="result_summary == False"/>
+                <footer>
+                    <button name="action_import" type="object"
+                            string="Import" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_boq_import_wizard" model="ir.actions.act_window">
+        <field name="name">Import BOQ from Excel</field>
+        <field name="res_model">construction.boq.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+</odoo>

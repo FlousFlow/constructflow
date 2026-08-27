@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Project Dashboard View (extends Construction tab) -->
+    <record id="view_project_dashboard_construction" model="ir.ui.view">
+        <field name="name">project.project.dashboard.construction</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="ff_construction_ultimate.view_project_project_form_inherit_construction"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='construction']" position="inside">
+                <group string="Dashboard" colspan="4"
+                       invisible="not is_construction_project">
+                    <div class="row">
+                        <!-- Quick Stats -->
+                        <div class="col-12">
+                            <div class="oe_button_box" name="dashboard_buttons">
+                                <button name="action_open_material_requests" type="object"
+                                        class="oe_stat_button" icon="fa-truck">
+                                    <field name="open_material_request_count" widget="statinfo"/>
+                                </button>
+                                <button name="action_open_custodies" type="object"
+                                        class="oe_stat_button" icon="fa-money">
+                                    <field name="open_custody_count" widget="statinfo"/>
+                                </button>
+                                <button name="action_open_subcontracts" type="object"
+                                        class="oe_stat_button" icon="fa-handshake-o">
+                                    <field name="active_subcontract_count" widget="statinfo"/>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <group col="4">
+                        <field name="overrun_alert" invisible="1"/>
+                        <field name="forecast_final_cost" widget="monetary"/>
+                        <field name="expected_final_margin" widget="monetary"/>
+                        <field name="expected_final_margin_percent" widget="percentage"/>
+                    </group>
+                    <group col="4">
+                        <field name="total_invoiced_amount" widget="monetary"/>
+                        <field name="total_collected_amount" widget="monetary"/>
+                    </group>
+                    <!-- Overrun Alert Banner -->
+                    <div role="alert" class="alert alert-danger"
+                         invisible="not overrun_alert">
+                        <field name="overrun_warning_msg" nolabel="1"/>
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

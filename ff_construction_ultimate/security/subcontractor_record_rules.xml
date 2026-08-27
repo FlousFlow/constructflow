@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="0">
+    <record id="subcontract_company_rule" model="ir.rule">
+        <field name="name">Subcontract: multi-company</field>
+        <field name="model_id" ref="model_construction_subcontract"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('ff_construction_ultimate.group_construction_user'))]"/>
+    </record>
+    <record id="subcontract_line_company_rule" model="ir.rule">
+        <field name="name">Subcontract Line: multi-company</field>
+        <field name="model_id" ref="model_construction_subcontract_line"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('ff_construction_ultimate.group_construction_user'))]"/>
+    </record>
+    <record id="subcontract_cert_company_rule" model="ir.rule">
+        <field name="name">Subcontract Certificate: multi-company</field>
+        <field name="model_id" ref="model_construction_subcontract_certificate"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('ff_construction_ultimate.group_construction_user'))]"/>
+    </record>
+    <record id="subcontract_cert_line_company_rule" model="ir.rule">
+        <field name="name">Certificate Line: multi-company</field>
+        <field name="model_id" ref="model_construction_subcontract_certificate_line"/>
+        <field name="domain_force">['|', ('certificate_id.company_id', '=', False), ('certificate_id.company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('ff_construction_ultimate.group_construction_user'))]"/>
+    </record>
+    <record id="variation_order_company_rule" model="ir.rule">
+        <field name="name">Variation Order: multi-company</field>
+        <field name="model_id" ref="model_construction_variation_order"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[Command.link(ref('ff_construction_ultimate.group_construction_user'))]"/>
+    </record>
+</odoo>
