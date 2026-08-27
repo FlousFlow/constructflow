@@ -46,7 +46,7 @@ Complete construction project management with Egyptian contracting flow complian
 ### Financial
 - Guarantee checks management
 - Project dashboard with real-time metrics
-- Internal bank/cash transfers supplied by the separate `ff_account_transfer` dependency
+- Self-contained: depends only on standard Odoo apps (Project, Accounting, Inventory, Purchase)
 
 ### Compatibility Notes
 - `project.project` is the single operational source of truth for construction projects.
