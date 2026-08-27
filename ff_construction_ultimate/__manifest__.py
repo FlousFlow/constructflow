@@ -45,6 +45,7 @@ Author: Flous Flow / Mohamed Gamal
     'website': 'https://flousflow.com',
     'license': 'LGPL-3',
     'images': [
+        'static/description/main_screenshot.png',
         'static/description/thumbnail.png',
         'static/description/banner.png',
     ],
