@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'ConstructFlow Contracting',
-    'version': '19.0.1.9.0',
+    'version': '19.0.1.10.0',
     'category': 'Services/Project',
     'summary': 'Construction contracts, BOQ, materials, subcontractors and site custody',
     'description': """
